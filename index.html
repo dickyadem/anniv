@@ -144,7 +144,7 @@
 
     /* ─── ZOOM CINEMA (video) ────────────────────────── */
     .zoom-section {
-      height: 280vh;
+      height: 190vh;
       position: relative;
     }
 
@@ -193,14 +193,22 @@
       min-height: 55dvh;
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 8rem 4rem;
+      justify-content: flex-start;
+      gap: 3rem;
+      padding: 8rem 8vw;
       background: var(--surface);
     }
 
+    .quote-rule {
+      width: 1px;
+      height: 0;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
     .quote-inner {
-      max-width: 680px;
-      text-align: center;
+      max-width: 640px;
+      text-align: left;
     }
 
     .quote-mark {
@@ -220,8 +228,9 @@
       font-style: italic;
       line-height: 1.45;
       color: var(--text);
+      text-align: left;
       opacity: 0;
-      transform: translateY(30px);
+      transform: translateX(-36px);
     }
 
     /* ─── DUO PHOTOS ─────────────────────────────────── */
@@ -324,7 +333,8 @@
       line-height: 0.92;
       color: #fff;
       opacity: 0;
-      transform: translateY(40px);
+      transform: scale(1.15);
+      filter: blur(8px);
     }
 
     .video-heading em {
@@ -360,7 +370,7 @@
       line-height: 0.93;
       color: var(--text);
       opacity: 0;
-      transform: translateY(50px);
+      transform: scale(0.93) rotate(-1.2deg);
     }
 
     .closing-date {
@@ -424,6 +434,28 @@
     .g-item {
       overflow: hidden;
       position: relative;
+      cursor: pointer;
+    }
+
+    /* ─── CLICK STICKER + PHOTO POP ──────────────────── */
+    .click-sticker {
+      position: fixed;
+      z-index: 1000;
+      pointer-events: none;
+      color: var(--accent-light);
+      width: 30px;
+      height: 30px;
+      transform: translate(-50%, -50%);
+    }
+
+    .click-sticker svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.3;
+      stroke-linejoin: round;
+      stroke-linecap: round;
     }
 
     .g-item img {
@@ -482,10 +514,10 @@
       bottom: 2rem;
       right: 2rem;
       z-index: 999;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid rgba(212, 121, 106, 0.45);
+      width: 46px;
+      height: 46px;
+      border-radius: 3px;
+      border: 1px solid rgba(212, 121, 106, 0.3);
       background: rgba(9, 9, 11, 0.72);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -498,14 +530,34 @@
       animation: btn-appear 0.6s 1.8s forwards;
     }
 
+    .music-btn::before,
+    .music-btn::after {
+      content: '';
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      transition: border-color 0.3s;
+    }
+
+    .music-btn::before {
+      top: -1px; left: -1px;
+      border-top: 1px solid var(--accent);
+      border-left: 1px solid var(--accent);
+    }
+
+    .music-btn::after {
+      bottom: -1px; right: -1px;
+      border-bottom: 1px solid var(--accent);
+      border-right: 1px solid var(--accent);
+    }
+
     @keyframes btn-appear {
       to { opacity: 1; }
     }
 
     .music-btn:hover {
-      border-color: var(--accent);
       background: rgba(212, 121, 106, 0.12);
-      transform: scale(1.08);
+      transform: scale(1.06);
     }
 
     .music-btn svg {
@@ -615,9 +667,9 @@
     }
 
     .intro-seal svg {
-      width: 20px;
-      height: 20px;
-      fill: var(--accent);
+      width: 19px;
+      height: 19px;
+      color: var(--accent);
     }
 
     .intro-label {
@@ -669,7 +721,7 @@
       font-weight: 300;
     }
 
-    /* ─── HEARTS CANVAS ──────────────────────────────── */
+    /* ─── AMBIENT PARTICLES ──────────────────────────── */
     #js-hearts-canvas {
       position: absolute;
       inset: 0;
@@ -686,9 +738,25 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 2.5rem;
       background: var(--surface);
       padding: 5rem 2rem;
-      text-align: center;
+      text-align: left;
+    }
+
+    .counter-rule {
+      width: 1px;
+      height: 0;
+      max-height: 140px;
+      background: var(--accent);
+      opacity: 0.4;
+      flex-shrink: 0;
+    }
+
+    .counter-text-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
     }
 
     .counter-number {
@@ -708,7 +776,6 @@
       font-weight: 300;
       font-style: italic;
       color: var(--accent-light);
-      margin-top: 0.6rem;
       opacity: 0;
     }
 
@@ -717,7 +784,6 @@
       letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--text-muted);
-      margin-top: 1.8rem;
       opacity: 0;
     }
 
@@ -779,7 +845,16 @@
       }
       .duo-photo:nth-child(1) { height: 60dvh; }
       .duo-photo:nth-child(2) { height: 45dvh; margin-bottom: 0; }
-      .quote-section { padding: 5rem 2rem; }
+      .quote-section {
+        padding: 5rem 2rem;
+        justify-content: center;
+      }
+      .quote-rule { display: none; }
+      .quote-inner { text-align: center; }
+      .quote-text { text-align: center; }
+      .counter-section { flex-direction: column; gap: 1.5rem; text-align: center; }
+      .counter-rule { width: 40px; height: 1px !important; }
+      .counter-text-group { align-items: center; }
       .gallery-grid {
         grid-template-areas: "a" "b" "c" "d" "e" "f" "g";
         grid-template-columns: 1fr;
@@ -795,8 +870,13 @@
         opacity: 1 !important;
         transform: none !important;
       }
+      .video-heading {
+        filter: none !important;
+      }
       .hero-rule { height: 60px !important; }
+      .quote-rule { height: 90px !important; }
       .closing-line { height: 80px !important; }
+      .counter-rule { height: 140px !important; }
       .strip-frame { opacity: 1 !important; transform: none !important; }
       #js-hearts-canvas { display: none; }
     }
@@ -820,8 +900,9 @@
 
   <!-- COUNTER -->
   <section class="counter-section">
-    <div>
-      <div class="counter-number" id="js-counter">0</div>
+    <div class="counter-number" id="js-counter">0</div>
+    <div class="counter-rule" id="js-counter-rule"></div>
+    <div class="counter-text-group">
       <p class="counter-label">hari bersama</p>
       <p class="counter-since">sejak 29 Januari 2026</p>
     </div>
@@ -861,10 +942,11 @@
 
   <!-- 4 QUOTE -->
   <section class="quote-section">
+    <div class="quote-rule" id="js-quote-rule"></div>
     <div class="quote-inner">
       <span class="quote-mark">"</span>
       <blockquote class="quote-text" id="js-quote">
-        Kamu adalah rumah<br>yang selalu ingin aku pulang.
+        Kamu adalah rumah<br>yang selalu membuatku ingin  pulang.
       </blockquote>
     </div>
   </section>
@@ -944,8 +1026,9 @@
   <div class="intro-overlay" id="js-intro">
     <div class="intro-card">
       <div class="intro-seal">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 21C12 21 3 14.5 3 8.5C3 5.46 5.46 3 8.5 3C10.24 3 11.91 3.81 13 5.08C14.09 3.81 15.76 3 17.5 3C20.54 3 23 5.46 23 8.5C23 14.5 12 21 12 21Z" transform="translate(-1 0)"/>
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.1">
+          <rect x="7.5" y="7.5" width="9" height="9" transform="rotate(45 12 12)"/>
+          <circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/>
         </svg>
       </div>
       <p class="intro-label">untuk kamu</p>
@@ -1036,13 +1119,9 @@
       resize();
       window.addEventListener('resize', resize);
 
-      function drawHeart(x, y, s) {
+      function drawParticle(x, y, s) {
         ctx.beginPath();
-        ctx.moveTo(x, y + s * 0.25);
-        ctx.bezierCurveTo(x, y, x - s * 0.5, y, x - s * 0.5, y + s * 0.25);
-        ctx.bezierCurveTo(x - s * 0.5, y + s * 0.55, x, y + s * 0.78, x, y + s);
-        ctx.bezierCurveTo(x, y + s * 0.78, x + s * 0.5, y + s * 0.55, x + s * 0.5, y + s * 0.25);
-        ctx.bezierCurveTo(x + s * 0.5, y, x, y, x, y + s * 0.25);
+        ctx.arc(x, y, s * 0.42, 0, Math.PI * 2);
         ctx.closePath();
       }
 
@@ -1061,7 +1140,9 @@
           ctx.save();
           ctx.globalAlpha = h.opacity;
           ctx.fillStyle = '#e8b4ac';
-          drawHeart(h.x, h.y, h.size);
+          ctx.shadowColor = '#e8b4ac';
+          ctx.shadowBlur = h.size * 1.4;
+          drawParticle(h.x, h.y, h.size);
           ctx.fill();
           ctx.restore();
           h.y -= h.speed;
@@ -1078,6 +1159,63 @@
         requestAnimationFrame(tick);
       }
       tick();
+    })();
+
+    /* ── CLICK STICKER + PHOTO POP (gallery photos) ── */
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      function popPhoto(item) {
+        const dir = Math.random() > 0.5 ? 1 : -1;
+        gsap.timeline()
+          .to(item, {
+            scale: 1.045,
+            rotate: dir * (1.2 + Math.random()),
+            duration: 0.18, ease: 'power2.out'
+          })
+          .to(item, {
+            scale: 1, rotate: 0,
+            duration: 0.5, ease: 'elastic.out(1, 0.5)'
+          });
+      }
+
+      const stickerIcons = [
+        '<svg viewBox="0 0 24 24"><path d="M12 2 L13.8 9.2 L21 12 L13.8 14.8 L12 22 L10.2 14.8 L3 12 L10.2 9.2 Z"/></svg>',
+        '<svg viewBox="0 0 24 24"><path d="M9 18V5l10-2v13"/><circle cx="7" cy="18" r="2.2" fill="currentColor" stroke="none"/><circle cx="17" cy="16" r="2.2" fill="currentColor" stroke="none"/></svg>',
+        '<svg viewBox="0 0 24 24"><path d="M3 12 L21 3 L14 21 L11 13 L3 12 Z"/></svg>',
+        '<svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="2.6"/><circle cx="12" cy="17" r="2.6"/><circle cx="7" cy="12" r="2.6"/><circle cx="17" cy="12" r="2.6"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>'
+      ];
+
+      function spawnSticker(x, y) {
+        const el = document.createElement('div');
+        el.className = 'click-sticker';
+        el.innerHTML = stickerIcons[Math.floor(Math.random() * stickerIcons.length)];
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        document.body.appendChild(el);
+
+        gsap.fromTo(el,
+          { opacity: 0, scale: 0.4, y: 0 },
+          {
+            opacity: 1, scale: 1, y: -46,
+            duration: 0.55, ease: 'power2.out',
+            onComplete: () => {
+              gsap.to(el, {
+                opacity: 0, y: -70,
+                duration: 0.5, ease: 'power1.in',
+                onComplete: () => el.remove()
+              });
+            }
+          }
+        );
+      }
+
+      document.querySelectorAll('[data-gallery]').forEach(item => {
+        item.addEventListener('click', (e) => {
+          spawnSticker(e.clientX, e.clientY);
+          popPhoto(item);
+        });
+      });
     })();
 
     /* ── DAYS COUNTER ── */
@@ -1139,6 +1277,11 @@
       /* ── COUNTER FADE IN ── */
       gsap.to('#js-counter', {
         opacity: 1, y: 0, duration: 1.4, ease: 'power3.out',
+        scrollTrigger: { trigger: '.counter-section', start: 'top 72%' }
+      });
+      gsap.to('#js-counter-rule', {
+        height: 140,
+        duration: 0.9, ease: 'power2.out',
         scrollTrigger: { trigger: '.counter-section', start: 'top 72%' }
       });
       gsap.to('.counter-label', {
@@ -1214,24 +1357,38 @@
           scale: 1.12,
           filter: 'brightness(0.72) saturate(0.8)',
           ease: 'none',
-          duration: 0.5
-        })
+          duration: 0.3
+        }, 0)
         .to('#js-zoom-text', {
           opacity: 1, ease: 'none', duration: 0.15
-        }, 0.2)
+        }, 0.12)
+        .to('#js-zoom-video', {
+          scale: 1.18,
+          ease: 'none',
+          duration: 0.3
+        }, 0.3)
         .to('#js-zoom-text', {
           opacity: 0, ease: 'none', duration: 0.15
-        }, 0.72)
+        }, 0.5)
         .to('#js-zoom-video', {
           scale: 0.82,
           filter: 'brightness(0.3) saturate(0.4)',
           ease: 'none',
           duration: 0.3
-        }, 0.72);
+        }, 0.6);
 
-      /* ── QUOTE FADE UP ── */
+      /* ── QUOTE SLIDE IN ── */
+      gsap.to('#js-quote-rule', {
+        height: 90,
+        duration: 0.9, ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '.quote-section',
+          start: 'top 70%'
+        }
+      });
+
       gsap.to('#js-quote', {
-        opacity: 1, y: 0,
+        opacity: 1, x: 0,
         duration: 1.2, ease: 'power3.out',
         scrollTrigger: {
           trigger: '.quote-section',
@@ -1334,10 +1491,10 @@
         });
       });
 
-      /* ── VIDEO HEADING ── */
+      /* ── VIDEO HEADING (scale + blur reveal) ── */
       gsap.to('#js-video-heading', {
-        opacity: 1, y: 0,
-        duration: 1.2, ease: 'power3.out',
+        opacity: 1, scale: 1, filter: 'blur(0px)',
+        duration: 1.4, ease: 'power3.out',
         scrollTrigger: {
           trigger: '.video-section',
           start: 'top 72%'
@@ -1355,7 +1512,7 @@
       });
 
       gsap.to('#js-closing-title', {
-        opacity: 1, y: 0,
+        opacity: 1, scale: 1, rotate: 0,
         duration: 1.5, ease: 'power3.out',
         scrollTrigger: {
           trigger: '.closing-section',
