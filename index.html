@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="foto/a960772a0d5005f22754a5cafb9f4b71.webp" type="image/webp">
+  <link rel="preload" as="image" href="foto/background.png" type="image/png">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <style>
@@ -45,7 +45,7 @@
     .hero-bg {
       position: absolute;
       inset: -12%;
-      background: url('foto/a960772a0d5005f22754a5cafb9f4b71.webp') center/contain no-repeat;
+      background: url('foto/background.png') center/cover no-repeat;
       filter: brightness(0.28) saturate(0.7);
       will-change: transform;
     }
@@ -190,13 +190,17 @@
 
     /* ─── QUOTE ──────────────────────────────────────── */
     .quote-section {
-      min-height: 55dvh;
+      min-height: 60dvh;
       display: flex;
       align-items: center;
-      justify-content: flex-start;
+      justify-content: center;
       gap: 3rem;
-      padding: 8rem 8vw;
-      background: var(--surface);
+      padding: 8rem 6vw;
+      background: radial-gradient(circle at 50% 50%, rgba(212, 121, 106, 0.08) 0%, var(--surface) 75%);
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid rgba(212, 121, 106, 0.12);
+      border-bottom: 1px solid rgba(212, 121, 106, 0.12);
     }
 
     .quote-rule {
@@ -207,45 +211,58 @@
     }
 
     .quote-inner {
-      max-width: 640px;
-      text-align: left;
+      max-width: 720px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
     }
 
     .quote-mark {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 6rem;
-      line-height: 0.4;
-      color: var(--accent);
+      font-size: 6.5rem;
+      line-height: 0.3;
+      color: var(--accent-light);
       opacity: 0.4;
       display: block;
-      margin-bottom: 1.5rem;
+      margin: 0 auto 1.5rem;
     }
 
     .quote-text {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
       font-weight: 300;
       font-style: italic;
-      line-height: 1.45;
+      line-height: 1.35;
       color: var(--text);
-      text-align: left;
+      text-align: center;
       opacity: 0;
-      transform: translateX(-36px);
+      transform: translateY(30px);
     }
 
     /* ─── DUO PHOTOS ─────────────────────────────────── */
     .duo-section {
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
-      gap: 1.25rem;
-      padding: 5rem 4vw;
-      align-items: start;
+      gap: 1.5rem;
+      padding: 6rem 4vw;
+      align-items: center;
       background: var(--bg);
+      max-width: 1400px;
+      margin: 0 auto;
     }
 
     .duo-photo {
       overflow: hidden;
-      border-radius: 1px;
+      border-radius: 8px;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .duo-photo:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px rgba(212, 121, 106, 0.25);
     }
 
     .duo-photo img {
@@ -255,13 +272,34 @@
       display: block;
       will-change: transform;
       transform: scale(1.08);
+      transition: transform 0.6s ease;
     }
 
-    .duo-photo:nth-child(1) { height: 75dvh; }
+    .duo-photo:hover img {
+      transform: scale(1.03);
+    }
+
+    .duo-badge {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      background: rgba(15, 15, 18, 0.75);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 0.6rem 1.2rem;
+      border-radius: 20px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--text);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .duo-photo:nth-child(1) { height: 72dvh; }
     .duo-photo:nth-child(2) {
-      height: 50dvh;
-      align-self: end;
-      margin-bottom: 4rem;
+      height: 52dvh;
+      align-self: center;
       opacity: 0;
       transform: translateY(80px);
     }
@@ -269,6 +307,22 @@
     .duo-1-wrap {
       opacity: 0;
       transform: translateY(60px);
+    }
+
+    @media (max-width: 768px) {
+      .duo-section {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: 4rem 1rem;
+      }
+      .duo-photo:nth-child(1),
+      .duo-photo:nth-child(2) {
+        height: 52dvh !important;
+        min-height: 340px;
+        width: 100%;
+        margin-bottom: 0;
+      }
     }
 
     /* ─── STRIP / PHOTOMATICS ────────────────────────── */
@@ -424,9 +478,12 @@
       grid-template-areas:
         "a a b"
         "c d e"
-        "f g g";
+        "f g g"
+        "h h i"
+        "j k l"
+        "m n n";
       grid-template-columns: 1fr 1fr 1fr;
-      gap: 0.5rem;
+      gap: 0.6rem;
       max-width: 1400px;
       margin: 0 auto;
     }
@@ -507,6 +564,267 @@
     .g-e { grid-area: e; height: 38dvh; }
     .g-f { grid-area: f; height: 56dvh; }
     .g-g { grid-area: g; height: 56dvh; }
+    .g-h { grid-area: h; height: 56dvh; }
+    .g-i { grid-area: i; height: 56dvh; }
+    .g-j { grid-area: j; height: 38dvh; }
+    .g-k { grid-area: k; height: 38dvh; }
+    .g-l { grid-area: l; height: 38dvh; }
+    .g-m { grid-area: m; height: 56dvh; }
+    .g-n { grid-area: n; height: 56dvh; }
+
+    @media (max-width: 768px) {
+      .gallery-section {
+        padding: 3.5rem 1rem 4.5rem;
+      }
+      .gallery-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.4rem;
+        margin-bottom: 2rem;
+      }
+      .gallery-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        padding: 0;
+      }
+      .g-item {
+        grid-area: auto !important;
+        width: 100%;
+        height: 52dvh !important;
+        min-height: 320px;
+        border-radius: 4px;
+      }
+      .g-caption {
+        opacity: 1;
+      }
+      .g-caption-word {
+        transform: translateY(0);
+      }
+    }
+
+    /* ─── POLAROID REEL SECTION ──────────────────────── */
+    .polaroid-section {
+      padding: 6rem 2vw 7rem;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .polaroid-header {
+      max-width: 1400px;
+      margin: 0 auto 3.5rem;
+      padding: 0 0.4rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .polaroid-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 0.9;
+      color: var(--text);
+    }
+
+    .polaroid-title em {
+      font-style: italic;
+      color: var(--accent-light);
+    }
+
+    .polaroid-sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .polaroid-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      overflow-x: auto;
+      padding: 2.5rem 1rem 3.5rem;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .polaroid-container::-webkit-scrollbar { display: none; }
+
+    .polaroid-track {
+      display: flex;
+      gap: 2.2rem;
+      width: max-content;
+    }
+
+    .polaroid-card {
+      width: 250px;
+      background: #faf8f5;
+      padding: 14px 14px 22px;
+      border-radius: 4px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.5), 0 5px 15px rgba(0,0,0,0.3);
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+      will-change: transform;
+      user-select: none;
+    }
+
+    .polaroid-card:nth-child(1) { transform: rotate(-3.5deg); }
+    .polaroid-card:nth-child(2) { transform: rotate(2.5deg); }
+    .polaroid-card:nth-child(3) { transform: rotate(-2deg); }
+    .polaroid-card:nth-child(4) { transform: rotate(3deg); }
+    .polaroid-card:nth-child(5) { transform: rotate(-3deg); }
+    .polaroid-card:nth-child(6) { transform: rotate(2deg); }
+    .polaroid-card:nth-child(7) { transform: rotate(-2.5deg); }
+
+    .polaroid-card:hover {
+      transform: translateY(-12px) rotate(0deg) scale(1.04);
+      box-shadow: 0 25px 45px rgba(212, 121, 106, 0.3), 0 10px 25px rgba(0,0,0,0.6);
+      z-index: 10;
+    }
+
+    .polaroid-img-wrap {
+      width: 100%;
+      height: 260px;
+      overflow: hidden;
+      border-radius: 2px;
+      background: #eee;
+    }
+
+    .polaroid-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .polaroid-card:hover .polaroid-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .polaroid-caption {
+      margin-top: 14px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: #2b2623;
+      text-align: center;
+    }
+
+    /* ─── LIGHTBOX MODAL ─────────────────────────────── */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(6, 6, 8, 0.94);
+      backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .lightbox-modal.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lb-close {
+      position: absolute;
+      top: 1.8rem;
+      right: 2rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--text);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s, transform 0.3s;
+      z-index: 10;
+    }
+    .lb-close:hover {
+      background: rgba(212, 121, 106, 0.4);
+      transform: scale(1.1);
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--text);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s, transform 0.3s;
+      z-index: 10;
+    }
+    .lb-nav:hover {
+      background: rgba(212, 121, 106, 0.4);
+      transform: translateY(-50%) scale(1.1);
+    }
+    .lb-prev { left: 2rem; }
+    .lb-next { right: 2rem; }
+
+    @media (max-width: 768px) {
+      .lb-prev { left: 0.8rem; width: 40px; height: 40px; }
+      .lb-next { right: 0.8rem; width: 40px; height: 40px; }
+      .lb-close { top: 1rem; right: 1rem; width: 40px; height: 40px; }
+    }
+
+    .lb-content {
+      max-width: 90vw;
+      max-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .lb-img {
+      max-width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+      transform: scale(0.92);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .lightbox-modal.is-active .lb-img {
+      transform: scale(1);
+    }
+
+    .lb-info {
+      margin-top: 1.2rem;
+      text-align: center;
+    }
+
+    .lb-caption {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-style: italic;
+      color: var(--text);
+    }
+
+    .lb-counter {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+      text-transform: uppercase;
+    }
 
     /* ─── MUSIC BUTTON ──────────────────────────────── */
     .music-btn {
@@ -878,7 +1196,228 @@
       .closing-line { height: 80px !important; }
       .counter-rule { height: 140px !important; }
       .strip-frame { opacity: 1 !important; transform: none !important; }
-      #js-hearts-canvas { display: none; }
+    }
+
+    /* ─── CINEMA REEL SHOWCASE ───────────────────────── */
+    .cinema-reel-section {
+      background: var(--bg);
+    }
+
+    .cinema-reel-header {
+      padding: 5rem 4vw 3rem;
+      text-align: center;
+    }
+
+    .cinema-reel-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 0.95;
+      color: var(--text);
+    }
+
+    .cinema-reel-title em {
+      font-style: italic;
+      color: var(--accent-light);
+    }
+
+    .cinema-reel-sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.8rem;
+      display: block;
+    }
+
+    .cinema-main-stage {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .cinema-main-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.5) saturate(0.75);
+    }
+
+    .cinema-stage-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem;
+      pointer-events: none;
+    }
+
+    .cinema-video-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .cinema-video-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      font-weight: 300;
+      line-height: 0.92;
+      color: #fff;
+    }
+
+    .cinema-video-title em {
+      font-style: italic;
+      color: var(--accent-light);
+    }
+
+    .cinema-audio-btn {
+      position: absolute;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 10;
+      background: rgba(9, 9, 11, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 121, 106, 0.3);
+      color: var(--text);
+      width: 46px;
+      height: 46px;
+      border-radius: 3px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .cinema-audio-btn:hover {
+      border-color: var(--accent);
+      background: rgba(212, 121, 106, 0.2);
+    }
+
+    .cinema-reel-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      background: var(--surface);
+      border-top: 1px solid rgba(212, 121, 106, 0.15);
+    }
+
+    @media (max-width: 768px) {
+      .cinema-reel-nav {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .reel-thumb-card {
+      padding: 1.25rem 1rem;
+      cursor: pointer;
+      transition: background 0.3s, border-color 0.3s;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .reel-thumb-card:hover {
+      background: rgba(212, 121, 106, 0.08);
+    }
+    .reel-thumb-card.is-active {
+      background: rgba(212, 121, 106, 0.14);
+      border-bottom: 2px solid var(--accent-light);
+    }
+
+    /* ===== FIX: Konsistensi thumbnail (dot & video wrap) ===== */
+    .reel-thumb-dot,
+    .reel-thumb-video-wrap {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #1a1a1e;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .reel-thumb-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .reel-thumb-card.is-active .reel-thumb-dot,
+    .reel-thumb-card.is-active .reel-thumb-video-wrap {
+      border-color: var(--accent-light);
+      transform: scale(1.05);
+    }
+
+    .reel-thumb-dot {
+      background: var(--text-muted);
+      border: none;
+    }
+    .reel-thumb-card.is-active .reel-thumb-dot {
+      background: var(--accent-light);
+    }
+
+    .reel-thumb-info {
+      min-width: 0;
+    }
+
+    .reel-thumb-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .reel-thumb-desc {
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 0.15rem;
+    }
+
+    /* Extra small mobile ( < 480px ) */
+    @media (max-width: 480px) {
+      .cinema-reel-header {
+        padding: 3rem 1.5rem 2rem;
+      }
+      .reel-thumb-card {
+        padding: 0.8rem 0.6rem;
+        gap: 0.6rem;
+      }
+      .reel-thumb-dot,
+      .reel-thumb-video-wrap {
+        width: 28px;
+        height: 28px;
+      }
+      .reel-thumb-title {
+        font-size: 0.95rem;
+      }
+      .reel-thumb-desc {
+        font-size: 0.55rem;
+      }
+      .cinema-audio-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 0.9rem;
+        bottom: 1.2rem;
+        right: 1.2rem;
+      }
     }
   </style>
 </head>
@@ -946,26 +1485,28 @@
     <div class="quote-inner">
       <span class="quote-mark">"</span>
       <blockquote class="quote-text" id="js-quote">
-        Kamu adalah rumah<br>yang selalu membuatku ingin  pulang.
+        Kamu adalah rumah<br>yang selalu membuatku ingin pulang.
       </blockquote>
     </div>
   </section>
 
   <!-- 5 DUO PHOTOS -->
   <section class="duo-section">
-    <div class="duo-photo duo-1-wrap" id="js-duo-1">
-      <img id="js-duo-1-img" src="foto/hdYsZOJOKkASHsxExaPSb9JpjNwnF6UCatAa2rim.webp" alt="Kompak" loading="lazy" decoding="async" />
+    <div class="duo-photo duo-1-wrap" id="js-duo-1" data-gallery data-caption="Rumah Tempat Pulang">
+      <img id="js-duo-1-img" src="foto/cxAmbPenkHNL723iTEjxYBHyN4hbxExRtIDl6Cs7.jpg" alt="Rasa sayang tulus" loading="lazy" decoding="async" />
+      <div class="duo-badge">Rumah Tempat Pulang</div>
     </div>
-    <div class="duo-photo" id="js-duo-2">
-      <img id="js-duo-2-img" src="foto/nKO6q2VkjuM3M0mT5TaC3zddv2d5A48jMiBLLRrH.webp" alt="Kuat" loading="lazy" decoding="async" />
+    <div class="duo-photo" id="js-duo-2" data-gallery data-caption="Setiap Detik Bersamamu">
+      <img id="js-duo-2-img" src="foto/2T1xIQkCohwxUxR1S82bEDHq6MqrY5ADSJ5mkrYS.jpg" alt="Pelukan hangat" loading="lazy" decoding="async" />
+      <div class="duo-badge">Setiap Detik Bersamamu</div>
     </div>
   </section>
 
   <!-- 6 PHOTOMATICS STRIP -->
   <section class="strip-section">
     <div class="strip-inner">
-      <div class="strip-frame" id="js-strip">
-        <img src="foto/vV67frer99ikRHF6ALXbbGDZHmSCUoLPWTPOlcCd.webp" alt="Kenangan bersama" loading="lazy" decoding="async" />
+      <div class="strip-frame" id="js-strip" data-gallery data-caption="Kenangan Abadi">
+        <img src="foto/ziQRskNnSz0IXHlqQUrR7GTVLfXJ1iy3B9xWYVV9.jpg" alt="Selamanya bersama" loading="lazy" decoding="async" />
       </div>
     </div>
   </section>
@@ -977,33 +1518,61 @@
       <span class="gallery-sub" id="js-gallery-sub">foto pilihan</span>
     </div>
     <div class="gallery-grid">
-      <div class="g-item g-a" data-gallery>
+      <div class="g-item g-a" data-gallery data-caption="Bersama">
         <img src="foto/IMG20260419184852.webp" alt="Jalan bersama" loading="lazy" decoding="async" />
         <div class="g-caption"><span class="g-caption-word">Bersama</span></div>
       </div>
-      <div class="g-item g-b" data-gallery>
+      <div class="g-item g-b" data-gallery data-caption="Bahagia">
         <img src="foto/selfie-time-1776598264825.webp" alt="Seru bersama" loading="lazy" decoding="async" />
         <div class="g-caption"><span class="g-caption-word">Bahagia</span></div>
       </div>
-      <div class="g-item g-c" data-gallery>
+      <div class="g-item g-c" data-gallery data-caption="Dekat">
         <img src="foto/image-5_1.webp" alt="Nonton bersama" loading="lazy" decoding="async" />
         <div class="g-caption"><span class="g-caption-word">Dekat</span></div>
       </div>
-      <div class="g-item g-d" data-gallery>
+      <div class="g-item g-d" data-gallery data-caption="Manis">
         <img src="foto/9FBP3lU4zJfyapVa1AH3mjn2fveAUdAOliE6Exsy.webp" alt="Gemes berdua" loading="lazy" decoding="async" />
         <div class="g-caption"><span class="g-caption-word">Manis</span></div>
       </div>
-      <div class="g-item g-e" data-gallery>
+      <div class="g-item g-e" data-gallery data-caption="Santai">
         <img src="foto/xhAWEPDcHopNTFgRUcTSOJG52sv4GfJr2511AGFF.webp" alt="Santai berdua" loading="lazy" decoding="async" />
         <div class="g-caption"><span class="g-caption-word">Santai</span></div>
       </div>
-      <div class="g-item g-f" data-gallery>
+      <div class="g-item g-f" data-gallery data-caption="Kenangan">
         <img src="foto/a960772a0d5005f22754a5cafb9f4b71.webp" alt="Kenangan" loading="lazy" decoding="async" />
         <div class="g-caption"><span class="g-caption-word">Kenangan</span></div>
       </div>
-      <div class="g-item g-g" data-gallery>
+      <div class="g-item g-g" data-gallery data-caption="Kompak">
         <img src="foto/feCmbBdqYg84PMzg3ufCH0tMLKe6IM6WjX5I6FSD.webp" alt="Gaya bersama" loading="lazy" decoding="async" />
         <div class="g-caption"><span class="g-caption-word">Kompak</span></div>
+      </div>
+      <div class="g-item g-h" data-gallery data-caption="Hangat">
+        <img src="foto/2T1xIQkCohwxUxR1S82bEDHq6MqrY5ADSJ5mkrYS.jpg" alt="Pelukan hangat" loading="lazy" decoding="async" />
+        <div class="g-caption"><span class="g-caption-word">Hangat</span></div>
+      </div>
+      <div class="g-item g-i" data-gallery data-caption="Tawa">
+        <img src="foto/9hcDutPqGNa4rDq9NjQDuVT4A5hkuiricJTKKiDZ.jpg" alt="Tawa lepas berdua" loading="lazy" decoding="async" />
+        <div class="g-caption"><span class="g-caption-word">Tawa</span></div>
+      </div>
+      <div class="g-item g-j" data-gallery data-caption="Ceria">
+        <img src="foto/M4kb9GPRo9TUvbwmQYFB7P7tGUTq8leVCGnT4tfZ.jpg" alt="Hari-hari ceria" loading="lazy" decoding="async" />
+        <div class="g-caption"><span class="g-caption-word">Ceria</span></div>
+      </div>
+      <div class="g-item g-k" data-gallery data-caption="Indah">
+        <img src="foto/Nwn54zcfX3jQN3wNOdumfKrKUrzTSB8nvynhq9Om.jpg" alt="Momen paling indah" loading="lazy" decoding="async" />
+        <div class="g-caption"><span class="g-caption-word">Indah</span></div>
+      </div>
+      <div class="g-item g-l" data-gallery data-caption="Sayang">
+        <img src="foto/cxAmbPenkHNL723iTEjxYBHyN4hbxExRtIDl6Cs7.jpg" alt="Rasa sayang tulus" loading="lazy" decoding="async" />
+        <div class="g-caption"><span class="g-caption-word">Sayang</span></div>
+      </div>
+      <div class="g-item g-m" data-gallery data-caption="Kasih">
+        <img src="foto/eVgD6yqtDAs3YECb0t8BgBGmBwrl0QYEoYVAtXvD.jpg" alt="Senyum terbaikmu" loading="lazy" decoding="async" />
+        <div class="g-caption"><span class="g-caption-word">Kasih</span></div>
+      </div>
+      <div class="g-item g-n" data-gallery data-caption="Abadi">
+        <img src="foto/ziQRskNnSz0IXHlqQUrR7GTVLfXJ1iy3B9xWYVV9.jpg" alt="Selamanya bersama" loading="lazy" decoding="async" />
+        <div class="g-caption"><span class="g-caption-word">Abadi</span></div>
       </div>
     </div>
   </section>
@@ -1021,6 +1590,135 @@
       </h2>
     </div>
   </section>
+
+  <!-- 9 POLAROID MEMORY REEL -->
+  <section class="polaroid-section">
+    <div class="polaroid-header">
+      <h2 class="polaroid-title" id="js-polaroid-title"><em>Jejak</em> Momen</h2>
+      <span class="polaroid-sub" id="js-polaroid-sub">geser untuk melihat</span>
+    </div>
+    <div class="polaroid-container" id="js-polaroid-container">
+      <div class="polaroid-track">
+        <div class="polaroid-card" data-gallery data-caption="Pelukan hangat">
+          <div class="polaroid-img-wrap">
+            <img src="foto/2T1xIQkCohwxUxR1S82bEDHq6MqrY5ADSJ5mkrYS.jpg" alt="Pelukan hangat" loading="lazy" decoding="async" />
+          </div>
+          <p class="polaroid-caption">Pelukan hangat</p>
+        </div>
+        <div class="polaroid-card" data-gallery data-caption="Tawa tak pernah usai">
+          <div class="polaroid-img-wrap">
+            <img src="foto/9hcDutPqGNa4rDq9NjQDuVT4A5hkuiricJTKKiDZ.jpg" alt="Tawa tak pernah usai" loading="lazy" decoding="async" />
+          </div>
+          <p class="polaroid-caption">Kecupan Manja</p>
+        </div>
+        <div class="polaroid-card" data-gallery data-caption="Hari-hari ceria">
+          <div class="polaroid-img-wrap">
+            <img src="foto/M4kb9GPRo9TUvbwmQYFB7P7tGUTq8leVCGnT4tfZ.jpg" alt="Hari-hari ceria" loading="lazy" decoding="async" />
+          </div>
+          <p class="polaroid-caption">Hari ceria</p>
+        </div>
+        <div class="polaroid-card" data-gallery data-caption="Momen paling indah">
+          <div class="polaroid-img-wrap">
+            <img src="foto/Nwn54zcfX3jQN3wNOdumfKrKUrzTSB8nvynhq9Om.jpg" alt="Momen paling indah" loading="lazy" decoding="async" />
+          </div>
+          <p class="polaroid-caption">Momen indah</p>
+        </div>
+        <div class="polaroid-card" data-gallery data-caption="Rasa sayang tulus">
+          <div class="polaroid-img-wrap">
+            <img src="foto/cxAmbPenkHNL723iTEjxYBHyN4hbxExRtIDl6Cs7.jpg" alt="Rasa sayang tulus" loading="lazy" decoding="async" />
+          </div>
+          <p class="polaroid-caption">Tulus menyayang</p>
+        </div>
+        <div class="polaroid-card" data-gallery data-caption="Senyum terbaikmu">
+          <div class="polaroid-img-wrap">
+            <img src="foto/eVgD6yqtDAs3YECb0t8BgBGmBwrl0QYEoYVAtXvD.jpg" alt="Senyum terbaikmu" loading="lazy" decoding="async" />
+          </div>
+          <p class="polaroid-caption">Senyum manis</p>
+        </div>
+        <div class="polaroid-card" data-gallery data-caption="Selamanya bersama">
+          <div class="polaroid-img-wrap">
+            <img src="foto/ziQRskNnSz0IXHlqQUrR7GTVLfXJ1iy3B9xWYVV9.jpg" alt="Selamanya bersama" loading="lazy" decoding="async" />
+          </div>
+          <p class="polaroid-caption">Selamanya</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 CINEMA REEL SHOWCASE (FULLY UPDATED) -->
+  <section class="cinema-reel-section">
+    <div class="cinema-reel-header">
+      <h2 class="cinema-reel-title"><em>Bioskop</em> Kenangan</h2>
+      <p class="cinema-reel-sub">momen kita dalam gambar bergerak</p>
+    </div>
+
+    <!-- Main Stage -->
+    <div class="cinema-main-stage" id="js-cinema-stage">
+      <video class="cinema-main-video" id="js-cinema-video" playsinline loop muted>
+        <source src="video/s02G4XBqTdhDQ68MnUDICqua2defQx1H5P7qRqCJ.mp4" type="video/mp4" id="js-cinema-source">
+      </video>
+      <div class="cinema-stage-content">
+        <span class="cinema-video-label" id="js-cinema-video-sub">Langkah kita yang tak pernah henti</span>
+        <h3 class="cinema-video-title" id="js-cinema-video-title"><em>Kuat</em> Bersama</h3>
+      </div>
+      <button class="cinema-audio-btn" id="js-cinema-audio-btn" aria-label="Toggle sound">🔇</button>
+    </div>
+
+    <!-- Pita pemilih video (Konsisten: semua pakai dot atau video wrap) -->
+    <div class="cinema-reel-nav">
+      <div class="reel-thumb-card is-active" data-video="video/s02G4XBqTdhDQ68MnUDICqua2defQx1H5P7qRqCJ.mp4" data-title="Kuat Bersama" data-sub="Langkah kita yang tak pernah henti">
+        <div class="reel-thumb-dot"></div>
+        <div class="reel-thumb-info">
+          <p class="reel-thumb-title">Kuat Bersama</p>
+          <p class="reel-thumb-desc">Video 01</p>
+        </div>
+      </div>
+      <div class="reel-thumb-card" data-video="video/v2Li2ZfOhhwsaJ86Hda2KVpEQgurjEJ2Hy7BkK9R.mp4" data-title="Setiap Detik" data-sub="Menyimpan cerita manis berdua">
+        <div class="reel-thumb-dot"></div>
+        <div class="reel-thumb-info">
+          <p class="reel-thumb-title">Setiap Detik</p>
+          <p class="reel-thumb-desc">Video 02</p>
+        </div>
+      </div>
+      <!-- Kartu 3 & 4 sekarang menggunakan video wrap dengan CSS yang sudah didefinisikan -->
+      <div class="reel-thumb-card" data-video="video/aGD86qu45yazsPghY0Xltpz67pzD80Dkpp9I9rKQ.mp4" data-title="Tawa & Cerita" data-sub="Canda tawa hangat tanpa beban">
+        <div class="reel-thumb-video-wrap">
+          <video muted loop playsinline preload="none">
+            <source src="video/aGD86qu45yazsPghY0Xltpz67pzD80Dkpp9I9rKQ.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="reel-thumb-info">
+          <p class="reel-thumb-title">Tawa & Cerita</p>
+          <p class="reel-thumb-desc">Video 03</p>
+        </div>
+      </div>
+      <div class="reel-thumb-card" data-video="video/lqEA21gWRs6qRMUFHen9upqnhlN7Z5GRgRahac4e.mp4" data-title="Momen Berharga" data-sub="Kenangan indah yang selalu abadi">
+        <div class="reel-thumb-video-wrap">
+          <video muted loop playsinline preload="none">
+            <source src="video/lqEA21gWRs6qRMUFHen9upqnhlN7Z5GRgRahac4e.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="reel-thumb-info">
+          <p class="reel-thumb-title">Momen Berharga</p>
+          <p class="reel-thumb-desc">Video 04</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox-modal" id="js-lightbox" aria-hidden="true" role="dialog">
+    <button class="lb-close" id="js-lb-close" aria-label="Tutup foto">&times;</button>
+    <button class="lb-nav lb-prev" id="js-lb-prev" aria-label="Foto sebelumnya">&#10094;</button>
+    <button class="lb-nav lb-next" id="js-lb-next" aria-label="Foto selanjutnya">&#10095;</button>
+    <div class="lb-content">
+      <img src="" alt="" class="lb-img" id="js-lb-img">
+      <div class="lb-info">
+        <p class="lb-caption" id="js-lb-caption"></p>
+        <p class="lb-counter" id="js-lb-counter"></p>
+      </div>
+    </div>
+  </div>
 
   <!-- INTRO OVERLAY -->
   <div class="intro-overlay" id="js-intro">
@@ -1388,7 +2086,7 @@
       });
 
       gsap.to('#js-quote', {
-        opacity: 1, x: 0,
+        opacity: 1, y: 0,
         duration: 1.2, ease: 'power3.out',
         scrollTrigger: {
           trigger: '.quote-section',
@@ -1467,28 +2165,31 @@
       });
 
       /* ── GALLERY STAGGER + PARALLAX ── */
-      gsap.utils.toArray('[data-gallery]').forEach((el, i) => {
+      gsap.utils.toArray('.g-item').forEach((el, i) => {
         gsap.from(el, {
           opacity: 0,
-          y: 50,
-          duration: 1,
+          y: 40,
+          duration: 0.9,
           ease: 'power3.out',
           delay: (i % 3) * 0.1,
           scrollTrigger: {
             trigger: el,
-            start: 'top 85%'
+            start: 'top 90%'
           }
         });
-        gsap.to(el.querySelector('img'), {
-          scale: 1.0,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true
-          }
-        });
+        const img = el.querySelector('img');
+        if (img) {
+          gsap.to(img, {
+            scale: 1.0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true
+            }
+          });
+        }
       });
 
       /* ── VIDEO HEADING (scale + blur reveal) ── */
@@ -1529,6 +2230,164 @@
           start: 'top 72%'
         }
       });
+
+      /* ── POLAROID REEL GSAP ANIMATION ── */
+      gsap.to('#js-polaroid-title', {
+        opacity: 1, y: 0,
+        duration: 1.2, ease: 'power3.out',
+        scrollTrigger: { trigger: '.polaroid-section', start: 'top 80%' }
+      });
+      gsap.to('#js-polaroid-sub', {
+        opacity: 1,
+        duration: 0.8, ease: 'power2.out',
+        delay: 0.25,
+        scrollTrigger: { trigger: '.polaroid-section', start: 'top 80%' }
+      });
+
+      /* ── LIGHTBOX MODAL INTERACTION ── */
+      (function() {
+        const modal = document.getElementById('js-lightbox');
+        const lbImg = document.getElementById('js-lb-img');
+        const lbCaption = document.getElementById('js-lb-caption');
+        const lbCounter = document.getElementById('js-lb-counter');
+        const btnClose = document.getElementById('js-lb-close');
+        const btnPrev = document.getElementById('js-lb-prev');
+        const btnNext = document.getElementById('js-lb-next');
+
+        let galleryItems = [];
+        let currentIndex = 0;
+
+        function collectGallery() {
+          const els = document.querySelectorAll('[data-gallery]');
+          galleryItems = [];
+          els.forEach(el => {
+            const img = el.querySelector('img');
+            if (img) {
+              const src = img.getAttribute('src');
+              const alt = img.getAttribute('alt') || '';
+              const caption = el.getAttribute('data-caption') || alt || '';
+              galleryItems.push({ src, caption, alt, el });
+            }
+          });
+        }
+
+        collectGallery();
+
+        galleryItems.forEach((item, idx) => {
+          item.el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openLightbox(idx);
+          });
+        });
+
+        function openLightbox(index) {
+          currentIndex = index;
+          updateLightboxContent();
+          modal.classList.add('is-active');
+          modal.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+          modal.classList.remove('is-active');
+          modal.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+        }
+
+        function updateLightboxContent() {
+          if (!galleryItems.length) return;
+          const item = galleryItems[currentIndex];
+          lbImg.src = item.src;
+          lbImg.alt = item.alt;
+          lbCaption.textContent = item.caption;
+          lbCounter.textContent = `${currentIndex + 1} / ${galleryItems.length}`;
+        }
+
+        function nextPhoto() {
+          currentIndex = (currentIndex + 1) % galleryItems.length;
+          updateLightboxContent();
+        }
+
+        function prevPhoto() {
+          currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
+          updateLightboxContent();
+        }
+
+        btnClose.addEventListener('click', closeLightbox);
+        btnNext.addEventListener('click', (e) => { e.stopPropagation(); nextPhoto(); });
+        btnPrev.addEventListener('click', (e) => { e.stopPropagation(); prevPhoto(); });
+
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal || e.target.classList.contains('lb-content')) {
+            closeLightbox();
+          }
+        });
+
+        window.addEventListener('keydown', (e) => {
+          if (!modal.classList.contains('is-active')) return;
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowRight') nextPhoto();
+          if (e.key === 'ArrowLeft') prevPhoto();
+        });
+      })();
+
+      /* ── CINEMA REEL LOGIC ── */
+      (function() {
+        const video = document.getElementById('js-cinema-video');
+        const source = document.getElementById('js-cinema-source');
+        const audioBtn = document.getElementById('js-cinema-audio-btn');
+        const titleEl = document.getElementById('js-cinema-video-title');
+        const subEl = document.getElementById('js-cinema-video-sub');
+        const cards = document.querySelectorAll('.reel-thumb-card');
+
+        if (!video || !cards.length) return;
+
+        /* Ganti video saat kartu dipilih */
+        cards.forEach(card => {
+          card.addEventListener('click', () => {
+            cards.forEach(c => c.classList.remove('is-active'));
+            card.classList.add('is-active');
+
+            const videoSrc = card.getAttribute('data-video');
+            const videoTitle = card.getAttribute('data-title');
+            const videoSub = card.getAttribute('data-sub');
+
+            /* Update judul di overlay */
+            if (videoTitle) {
+              const parts = videoTitle.split(' ');
+              const firstWord = parts[0] || '';
+              const rest = parts.slice(1).join(' ');
+              titleEl.innerHTML = `<em>${firstWord}</em>${rest ? ' ' + rest : ''}`;
+            } else {
+              titleEl.textContent = '';
+            }
+            subEl.textContent = videoSub || '';
+
+            source.src = videoSrc;
+            video.load();
+            video.play().catch(() => {});
+          });
+        });
+
+        /* Tombol audio */
+        audioBtn.addEventListener('click', () => {
+          video.muted = !video.muted;
+          audioBtn.textContent = video.muted ? '🔇' : '🔊';
+        });
+
+        /* Autoplay saat section masuk viewport */
+        const cinemaObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              video.play().catch(() => {});
+            } else {
+              video.pause();
+            }
+          });
+        }, { threshold: 0.3 });
+
+        cinemaObserver.observe(document.getElementById('js-cinema-stage'));
+      })();
     }
   </script>
 </body>

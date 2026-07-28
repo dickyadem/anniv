@@ -75,6 +75,22 @@ Semua teks yang tampil di `index.html`, urut sesuai section. Kolom **Saran (huma
 | Judul (line 1062) | Semoga / *selamanya* | Semoga / *selamanya* |
 | Tanggal (line 1064) | 29 Januari 2026 — untuk selamanya | 29 Januari 2026 — untuk selamanya |
 
+## 11. Hero Background Baru
+| Elemen | File Gambar | Keterangan |
+|---|---|---|
+| Latar Belakang Hero (setelah buka surat) | `foto/background.png` | Menggantikan `a960772a0d5005f22754a5cafb9f4b71.webp` |
+
+## 12. Foto-foto Tambahan di Galeri & Polaroid Reel
+| Foto | Caption / Tag | Alt Text |
+|---|---|---|
+| `foto/2T1xIQkCohwxUxR1S82bEDHq6MqrY5ADSJ5mkrYS.jpg` | Hangat | Pelukan hangat |
+| `foto/9hcDutPqGNa4rDq9NjQDuVT4A5hkuiricJTKKiDZ.jpg` | Tawa | Tawa lepas berdua |
+| `foto/M4kb9GPRo9TUvbwmQYFB7P7tGUTq8leVCGnT4tfZ.jpg` | Ceria | Hari-hari ceria |
+| `foto/Nwn54zcfX3jQN3wNOdumfKrKUrzTSB8nvynhq9Om.jpg` | Indah | Momen paling indah |
+| `foto/cxAmbPenkHNL723iTEjxYBHyN4hbxExRtIDl6Cs7.jpg` | Sayang | Rasa sayang tulus |
+| `foto/eVgD6yqtDAs3YECb0t8BgBGmBwrl0QYEoYVAtXvD.jpg` | Kasih | Senyum terbaikmu |
+| `foto/ziQRskNnSz0IXHlqQUrR7GTVLfXJ1iy3B9xWYVV9.jpg` | Abadi | Selamanya bersama |
+
 ## Bonus — alt text foto (tidak terlihat, dibaca screen reader)
 | Foto | Alt text sekarang | Saran (humanize) |
 |---|---|---|
