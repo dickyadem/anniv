@@ -1,32 +1,61 @@
 ﻿<!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cerita Kita</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400&display=swap"
+    rel="stylesheet">
   <link rel="preload" as="image" href="foto/background.png" type="image/png">
+ <script src="https://unpkg.com/motion@latest/dist/motion.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <!-- 1 HERO -->
-  <section class="hero">
-    <div class="hero-bg" id="js-hero-bg"></div>
-    <canvas id="js-hearts-canvas"></canvas>
-    <div class="hero-content">
-      <h1 class="hero-title" id="js-hero-title">
-        <em>Cerita</em><br>Kita
-      </h1>
-      <div class="hero-rule" id="js-hero-rule"></div>
-      <p class="hero-tagline" id="js-hero-tagline">bersama dalam setiap momen</p>
-      <p class="hero-date" id="js-hero-date">29 &nbsp;.&nbsp; 01 &nbsp;.&nbsp; 2026</p>
+ <section class="hero">
+  <!-- Background (tetap seperti asli) -->
+  <div class="hero-bg" id="js-hero-bg"></div>
+  
+  <!-- Canvas hearts (tetap) -->
+  <canvas id="js-hearts-canvas"></canvas>
+  
+  <!-- Partikel tambahan (opsional, bisa diaktifkan) -->
+  <div class="hero-particles" id="js-hero-particles"></div>
+  
+  <!-- Konten utama -->
+  <div class="hero-content">
+    <span class="hero-badge" id="js-hero-badge">✦ untuk kamu</span>
+    <h1 class="hero-title" id="js-hero-title">
+      <span class="title-line">Cerita</span>
+      <span class="title-line">Kita</span>
+    </h1>
+    <div class="hero-rule" id="js-hero-rule"></div>
+    <p class="hero-tagline" id="js-hero-tagline">bersama dalam setiap momen</p>
+    <div class="hero-date-group">
+      <span class="hero-date-line"></span>
+      <p class="hero-date" id="js-hero-date">29 . 01 . 2026</p>
+      <span class="hero-date-line"></span>
     </div>
-  </section>
+  </div>
+  
+  <!-- Scroll indicator -->
+  <div class="hero-scroll-indicator" id="js-scroll-indicator">
+    <span>scroll</span>
+    <svg width="16" height="24" viewBox="0 0 16 24">
+      <rect x="6" y="2" width="4" height="16" rx="2" stroke="currentColor" stroke-width="1.2" fill="none"/>
+      <circle cx="8" cy="8" r="1.5" fill="currentColor"/>
+    </svg>
+  </div>
+</section>
 
   <!-- COUNTER -->
   <section class="counter-section">
@@ -38,7 +67,7 @@
     </div>
   </section>
 
-  <!-- 2 SPLIT -->
+   <!-- SPLIT SECTION - CAROUSEL -->
   <section class="split-section">
     <div class="split-text">
       <div class="split-text-inner" id="js-split-text">
@@ -53,8 +82,40 @@
         </p>
       </div>
     </div>
-    <div class="split-photo">
-      <img id="js-split-img" src="foto/VUXXzITJV4cyJkds1Qruza0JTmytlCn627pSVkKa.webp" alt="Berdua" loading="lazy" decoding="async" />
+    <div class="split-photo" id="js-split-photo">
+      <div class="split-carousel-track" id="js-carousel-track">
+        <!-- Slide 1 -->
+        <div class="split-carousel-slide">
+          <img src="foto/VUXXzITJV4cyJkds1Qruza0JTmytlCn627pSVkKa.webp" alt="Berdua" loading="lazy" decoding="async">
+        </div>
+        <!-- Slide 2 -->
+        <div class="split-carousel-slide">
+          <img src="foto/9FBP3lU4zJfyapVa1AH3mjn2fveAUdAOliE6Exsy.webp" alt="Rumah Tempat Pulang" loading="lazy" decoding="async">
+        </div>
+        <!-- Slide 3 -->
+        <div class="split-carousel-slide">
+          <img src="foto/2T1xIQkCohwxUxR1S82bEDHq6MqrY5ADSJ5mkrYS.jpg" alt="Pelukan hangat" loading="lazy" decoding="async">
+        </div>
+         <div class="split-carousel-slide">
+          <img src="foto/Agustus05(2).jpg" alt="Jalan bersama" loading="lazy" decoding="async">
+        </div>
+        <!-- Slide 4 -->
+        <div class="split-carousel-slide">
+          <img src="foto/ziQRskNnSz0IXHlqQUrR7GTVLfXJ1iy3B9xWYVV9.jpg" alt="Selamanya bersama" loading="lazy" decoding="async">
+        </div>
+         <div class="split-carousel-slide">
+          <img src="foto/Agustus20(1).jpg" alt="Jalan bersama" loading="lazy" decoding="async">
+        </div>
+        <!-- Slide 5 -->
+        <div class="split-carousel-slide">
+          <img src="foto/IMG20260419184852.webp" alt="Jalan bersama" loading="lazy" decoding="async">
+        </div>
+         <div class="split-carousel-slide">
+          <img src="foto/Agustus05(1).jpg" alt="Jalan bersama" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <!-- Indikator Dots -->
+     <div class="split-carousel-dots" id="js-carousel-dots"></div>
     </div>
   </section>
 
@@ -62,7 +123,7 @@
   <section class="zoom-section">
     <div class="zoom-sticky">
       <video class="zoom-video" id="js-zoom-video" muted loop playsinline preload="none">
-        <source src="video/s02G4XBqTdhDQ68MnUDICqua2defQx1H5P7qRqCJ.mp4" type="video/mp4">
+        <source src="video/Agustus20 (2).mp4" type="video/mp4">
       </video>
       <div class="zoom-overlay">
         <p class="zoom-text" id="js-zoom-text">Kuat bersama</p>
@@ -84,11 +145,13 @@
   <!-- 5 DUO PHOTOS -->
   <section class="duo-section">
     <div class="duo-photo duo-1-wrap" id="js-duo-1" data-gallery data-caption="Rumah Tempat Pulang">
-      <img id="js-duo-1-img" src="foto/cxAmbPenkHNL723iTEjxYBHyN4hbxExRtIDl6Cs7.jpg" alt="Rasa sayang tulus" loading="lazy" decoding="async" />
+      <img id="js-duo-1-img" src="foto/9FBP3lU4zJfyapVa1AH3mjn2fveAUdAOliE6Exsy.webp" alt="Rasa sayang tulus"
+        loading="lazy" decoding="async" />
       <div class="duo-badge">Rumah Tempat Pulang</div>
     </div>
     <div class="duo-photo" id="js-duo-2" data-gallery data-caption="Setiap Detik Bersamamu">
-      <img id="js-duo-2-img" src="foto/2T1xIQkCohwxUxR1S82bEDHq6MqrY5ADSJ5mkrYS.jpg" alt="Pelukan hangat" loading="lazy" decoding="async" />
+      <img id="js-duo-2-img" src="foto/2T1xIQkCohwxUxR1S82bEDHq6MqrY5ADSJ5mkrYS.jpg" alt="Pelukan hangat" loading="lazy"
+        decoding="async" />
       <div class="duo-badge">Setiap Detik Bersamamu</div>
     </div>
   </section>
@@ -97,7 +160,8 @@
   <section class="strip-section">
     <div class="strip-inner">
       <div class="strip-frame" id="js-strip" data-gallery data-caption="Kenangan Abadi">
-        <img src="foto/ziQRskNnSz0IXHlqQUrR7GTVLfXJ1iy3B9xWYVV9.jpg" alt="Selamanya bersama" loading="lazy" decoding="async" />
+        <img src="foto/ziQRskNnSz0IXHlqQUrR7GTVLfXJ1iy3B9xWYVV9.jpg" alt="Selamanya bersama" loading="lazy"
+          decoding="async" />
       </div>
     </div>
   </section>
@@ -122,11 +186,13 @@
         <div class="g-caption"><span class="g-caption-word">Dekat</span></div>
       </div>
       <div class="g-item g-d" data-gallery data-caption="Manis">
-        <img src="foto/9FBP3lU4zJfyapVa1AH3mjn2fveAUdAOliE6Exsy.webp" alt="Gemes berdua" loading="lazy" decoding="async" />
+        <img src="foto/9FBP3lU4zJfyapVa1AH3mjn2fveAUdAOliE6Exsy.webp" alt="Gemes berdua" loading="lazy"
+          decoding="async" />
         <div class="g-caption"><span class="g-caption-word">Manis</span></div>
       </div>
       <div class="g-item g-e" data-gallery data-caption="Santai">
-        <img src="foto/xhAWEPDcHopNTFgRUcTSOJG52sv4GfJr2511AGFF.webp" alt="Santai berdua" loading="lazy" decoding="async" />
+        <img src="foto/xhAWEPDcHopNTFgRUcTSOJG52sv4GfJr2511AGFF.webp" alt="Santai berdua" loading="lazy"
+          decoding="async" />
         <div class="g-caption"><span class="g-caption-word">Santai</span></div>
       </div>
       <div class="g-item g-f" data-gallery data-caption="Kenangan">
@@ -134,35 +200,43 @@
         <div class="g-caption"><span class="g-caption-word">Kenangan</span></div>
       </div>
       <div class="g-item g-g" data-gallery data-caption="Kompak">
-        <img src="foto/feCmbBdqYg84PMzg3ufCH0tMLKe6IM6WjX5I6FSD.webp" alt="Gaya bersama" loading="lazy" decoding="async" />
+        <img src="foto/feCmbBdqYg84PMzg3ufCH0tMLKe6IM6WjX5I6FSD.webp" alt="Gaya bersama" loading="lazy"
+          decoding="async" />
         <div class="g-caption"><span class="g-caption-word">Kompak</span></div>
       </div>
       <div class="g-item g-h" data-gallery data-caption="Hangat">
-        <img src="foto/2T1xIQkCohwxUxR1S82bEDHq6MqrY5ADSJ5mkrYS.jpg" alt="Pelukan hangat" loading="lazy" decoding="async" />
+        <img src="foto/Agustus05(4).jpg" alt="Pelukan hangat" loading="lazy"
+          decoding="async" />
         <div class="g-caption"><span class="g-caption-word">Hangat</span></div>
       </div>
       <div class="g-item g-i" data-gallery data-caption="Tawa">
-        <img src="foto/9hcDutPqGNa4rDq9NjQDuVT4A5hkuiricJTKKiDZ.jpg" alt="Tawa lepas berdua" loading="lazy" decoding="async" />
+        <img src="foto/9hcDutPqGNa4rDq9NjQDuVT4A5hkuiricJTKKiDZ.jpg" alt="Tawa lepas berdua" loading="lazy"
+          decoding="async" />
         <div class="g-caption"><span class="g-caption-word">Tawa</span></div>
       </div>
       <div class="g-item g-j" data-gallery data-caption="Ceria">
-        <img src="foto/M4kb9GPRo9TUvbwmQYFB7P7tGUTq8leVCGnT4tfZ.jpg" alt="Hari-hari ceria" loading="lazy" decoding="async" />
+        <img src="foto/Agustus20(1).jpg" alt="Hari-hari ceria" loading="lazy"
+          decoding="async" />
         <div class="g-caption"><span class="g-caption-word">Ceria</span></div>
       </div>
       <div class="g-item g-k" data-gallery data-caption="Indah">
-        <img src="foto/Nwn54zcfX3jQN3wNOdumfKrKUrzTSB8nvynhq9Om.jpg" alt="Momen paling indah" loading="lazy" decoding="async" />
+        <img src="foto/Nwn54zcfX3jQN3wNOdumfKrKUrzTSB8nvynhq9Om.jpg" alt="Momen paling indah" loading="lazy"
+          decoding="async" />
         <div class="g-caption"><span class="g-caption-word">Indah</span></div>
       </div>
       <div class="g-item g-l" data-gallery data-caption="Sayang">
-        <img src="foto/cxAmbPenkHNL723iTEjxYBHyN4hbxExRtIDl6Cs7.jpg" alt="Rasa sayang tulus" loading="lazy" decoding="async" />
+        <img src="foto/eVgD6yqtDAs3YECb0t8BgBGmBwrl0QYEoYVAtXvD.jpg" alt="Rasa sayang tulus" loading="lazy"
+          decoding="async" />
         <div class="g-caption"><span class="g-caption-word">Sayang</span></div>
       </div>
       <div class="g-item g-m" data-gallery data-caption="Kasih">
-        <img src="foto/eVgD6yqtDAs3YECb0t8BgBGmBwrl0QYEoYVAtXvD.jpg" alt="Senyum terbaikmu" loading="lazy" decoding="async" />
+        <img src="foto/eVgD6yqtDAs3YECb0t8BgBGmBwrl0QYEoYVAtXvD.jpg" alt="Senyum terbaikmu" loading="lazy"
+          decoding="async" />
         <div class="g-caption"><span class="g-caption-word">Kasih</span></div>
       </div>
       <div class="g-item g-n" data-gallery data-caption="Abadi">
-        <img src="foto/ziQRskNnSz0IXHlqQUrR7GTVLfXJ1iy3B9xWYVV9.jpg" alt="Selamanya bersama" loading="lazy" decoding="async" />
+        <img src="foto/ziQRskNnSz0IXHlqQUrR7GTVLfXJ1iy3B9xWYVV9.jpg" alt="Selamanya bersama" loading="lazy"
+          decoding="async" />
         <div class="g-caption"><span class="g-caption-word">Abadi</span></div>
       </div>
     </div>
@@ -172,7 +246,7 @@
   <section class="video-section">
     <div class="video-bg">
       <video id="js-vid-2" muted loop playsinline preload="none">
-        <source src="video/v2Li2ZfOhhwsaJ86Hda2KVpEQgurjEJ2Hy7BkK9R.mp4" type="video/mp4">
+        <source src="video/Agustus05_Mix.mp4" type="video/mp4">
       </video>
     </div>
     <div class="video-content">
@@ -192,46 +266,66 @@
       <div class="polaroid-track">
         <div class="polaroid-card" data-gallery data-caption="Pelukan hangat">
           <div class="polaroid-img-wrap">
-            <img src="foto/2T1xIQkCohwxUxR1S82bEDHq6MqrY5ADSJ5mkrYS.jpg" alt="Pelukan hangat" loading="lazy" decoding="async" />
+            <img src="foto/2T1xIQkCohwxUxR1S82bEDHq6MqrY5ADSJ5mkrYS.jpg" alt="Pelukan hangat" loading="lazy"
+              decoding="async" />
           </div>
           <p class="polaroid-caption">Pelukan hangat</p>
         </div>
         <div class="polaroid-card" data-gallery data-caption="Tawa tak pernah usai">
           <div class="polaroid-img-wrap">
-            <img src="foto/9hcDutPqGNa4rDq9NjQDuVT4A5hkuiricJTKKiDZ.jpg" alt="Tawa tak pernah usai" loading="lazy" decoding="async" />
+            <img src="foto/9hcDutPqGNa4rDq9NjQDuVT4A5hkuiricJTKKiDZ.jpg" alt="Tawa tak pernah usai" loading="lazy"
+              decoding="async" />
           </div>
           <p class="polaroid-caption">Kecupan Manja</p>
         </div>
+ <div class="polaroid-card" data-gallery data-caption="Gemess nyoo">
+          <div class="polaroid-img-wrap">
+            <img src="foto/Agustus05(1).jpg" alt="Gemess nyoo" loading="lazy"
+              decoding="async" />
+          </div>
+          <p class="polaroid-caption">Gemes Nyoo</p>
+        </div>
+
         <div class="polaroid-card" data-gallery data-caption="Hari-hari ceria">
           <div class="polaroid-img-wrap">
-            <img src="foto/M4kb9GPRo9TUvbwmQYFB7P7tGUTq8leVCGnT4tfZ.jpg" alt="Hari-hari ceria" loading="lazy" decoding="async" />
+            <img src="foto/M4kb9GPRo9TUvbwmQYFB7P7tGUTq8leVCGnT4tfZ.jpg" alt="Hari-hari ceria" loading="lazy"
+              decoding="async" />
           </div>
           <p class="polaroid-caption">Hari ceria</p>
         </div>
+
+
+
         <div class="polaroid-card" data-gallery data-caption="Momen paling indah">
           <div class="polaroid-img-wrap">
-            <img src="foto/Nwn54zcfX3jQN3wNOdumfKrKUrzTSB8nvynhq9Om.jpg" alt="Momen paling indah" loading="lazy" decoding="async" />
+            <img src="foto/Nwn54zcfX3jQN3wNOdumfKrKUrzTSB8nvynhq9Om.jpg" alt="Momen paling indah" loading="lazy"
+              decoding="async" />
           </div>
           <p class="polaroid-caption">Momen indah</p>
         </div>
         <div class="polaroid-card" data-gallery data-caption="Rasa sayang tulus">
           <div class="polaroid-img-wrap">
-            <img src="foto/cxAmbPenkHNL723iTEjxYBHyN4hbxExRtIDl6Cs7.jpg" alt="Rasa sayang tulus" loading="lazy" decoding="async" />
+            <img src="foto/cxAmbPenkHNL723iTEjxYBHyN4hbxExRtIDl6Cs7.jpg" alt="Rasa sayang tulus" loading="lazy"
+              decoding="async" />
           </div>
           <p class="polaroid-caption">Tulus menyayang</p>
         </div>
         <div class="polaroid-card" data-gallery data-caption="Senyum terbaikmu">
           <div class="polaroid-img-wrap">
-            <img src="foto/eVgD6yqtDAs3YECb0t8BgBGmBwrl0QYEoYVAtXvD.jpg" alt="Senyum terbaikmu" loading="lazy" decoding="async" />
+            <img src="foto/eVgD6yqtDAs3YECb0t8BgBGmBwrl0QYEoYVAtXvD.jpg" alt="Senyum terbaikmu" loading="lazy"
+              decoding="async" />
           </div>
           <p class="polaroid-caption">Senyum manis</p>
         </div>
         <div class="polaroid-card" data-gallery data-caption="Selamanya bersama">
           <div class="polaroid-img-wrap">
-            <img src="foto/ziQRskNnSz0IXHlqQUrR7GTVLfXJ1iy3B9xWYVV9.jpg" alt="Selamanya bersama" loading="lazy" decoding="async" />
+            <img src="foto/ziQRskNnSz0IXHlqQUrR7GTVLfXJ1iy3B9xWYVV9.jpg" alt="Selamanya bersama" loading="lazy"
+              decoding="async" />
           </div>
           <p class="polaroid-caption">Selamanya</p>
         </div>
+
+
       </div>
     </div>
   </section>
@@ -257,22 +351,59 @@
 
     <!-- Pita pemilih video (Konsisten: semua pakai dot atau video wrap) -->
     <div class="cinema-reel-nav">
-      <div class="reel-thumb-card is-active" data-video="video/s02G4XBqTdhDQ68MnUDICqua2defQx1H5P7qRqCJ.mp4" data-title="Kuat Bersama" data-sub="Langkah kita yang tak pernah henti">
-        <div class="reel-thumb-dot"></div>
-        <div class="reel-thumb-info">
+      <div class="reel-thumb-card is-active" data-video="video/Agustus20 (2).mp4"
+        data-title="Kuat Bersama" data-sub="Langkah kita yang tak pernah henti">
+   <div class="reel-thumb-video-wrap">
+          <video muted loop playsinline preload="none">
+            <source src="video/Agustus20 (2).mp4" type="video/mp4">
+          </video>
+        </div>
+         <div class="reel-thumb-info">
           <p class="reel-thumb-title">Kuat Bersama</p>
           <p class="reel-thumb-desc">Video 01</p>
         </div>
       </div>
-      <div class="reel-thumb-card" data-video="video/v2Li2ZfOhhwsaJ86Hda2KVpEQgurjEJ2Hy7BkK9R.mp4" data-title="Setiap Detik" data-sub="Menyimpan cerita manis berdua">
-        <div class="reel-thumb-dot"></div>
-        <div class="reel-thumb-info">
+      <div class="reel-thumb-card" data-video="video/v2Li2ZfOhhwsaJ86Hda2KVpEQgurjEJ2Hy7BkK9R.mp4"
+        data-title="Setiap Detik" data-sub="Menyimpan cerita manis berdua">
+           <div class="reel-thumb-video-wrap">
+          <video muted loop playsinline preload="none">
+            <source src="video/v2Li2ZfOhhwsaJ86Hda2KVpEQgurjEJ2Hy7BkK9R.mp4" type="video/mp4">
+          </video>
+        </div>
+         <div class="reel-thumb-info">
           <p class="reel-thumb-title">Setiap Detik</p>
           <p class="reel-thumb-desc">Video 02</p>
         </div>
       </div>
+      <div class="reel-thumb-card" data-video="video/Agustus20.mp4"
+        data-title="Jemput Incees" data-sub="Kenangan manis di bulan Agustus">
+        <div class="reel-thumb-video-wrap">
+          <video muted loop playsinline preload="none">
+            <source src="video/Agustus20.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="reel-thumb-info">
+          <p class="reel-thumb-title">Jemput Incees</p>
+          <p class="reel-thumb-desc">Video 05</p>
+        </div>
+      </div>
+
+      <!-- Video 6: Agustus05_Mix -->
+      <div class="reel-thumb-card" data-video="video/Agustus05_Mix.mp4"
+        data-title="Hari Spesial ❤️" data-sub="Campuran momen indah">
+        <div class="reel-thumb-video-wrap">
+          <video muted loop playsinline preload="none">
+            <source src="video/Agustus05_Mix.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="reel-thumb-info">
+          <p class="reel-thumb-title"> Hari Spesial ❤️</p>
+          <p class="reel-thumb-desc">Video 06</p>
+        </div>
+      </div>
       <!-- Kartu 3 & 4 sekarang menggunakan video wrap dengan CSS yang sudah didefinisikan -->
-      <div class="reel-thumb-card" data-video="video/aGD86qu45yazsPghY0Xltpz67pzD80Dkpp9I9rKQ.mp4" data-title="Tawa & Cerita" data-sub="Canda tawa hangat tanpa beban">
+      <div class="reel-thumb-card" data-video="video/aGD86qu45yazsPghY0Xltpz67pzD80Dkpp9I9rKQ.mp4"
+        data-title="Tawa & Cerita" data-sub="Canda tawa hangat tanpa beban">
         <div class="reel-thumb-video-wrap">
           <video muted loop playsinline preload="none">
             <source src="video/aGD86qu45yazsPghY0Xltpz67pzD80Dkpp9I9rKQ.mp4" type="video/mp4">
@@ -283,7 +414,8 @@
           <p class="reel-thumb-desc">Video 03</p>
         </div>
       </div>
-      <div class="reel-thumb-card" data-video="video/lqEA21gWRs6qRMUFHen9upqnhlN7Z5GRgRahac4e.mp4" data-title="Momen Berharga" data-sub="Kenangan indah yang selalu abadi">
+      <div class="reel-thumb-card" data-video="video/lqEA21gWRs6qRMUFHen9upqnhlN7Z5GRgRahac4e.mp4"
+        data-title="Momen Berharga" data-sub="Kenangan indah yang selalu abadi">
         <div class="reel-thumb-video-wrap">
           <video muted loop playsinline preload="none">
             <source src="video/lqEA21gWRs6qRMUFHen9upqnhlN7Z5GRgRahac4e.mp4" type="video/mp4">
@@ -311,21 +443,27 @@
     </div>
   </div>
 
-  <!-- INTRO OVERLAY -->
-  <div class="intro-overlay" id="js-intro">
-    <div class="intro-card">
-      <div class="intro-seal">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.1">
-          <rect x="7.5" y="7.5" width="9" height="9" transform="rotate(45 12 12)"/>
-          <circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/>
-        </svg>
-      </div>
-      <p class="intro-label">untuk kamu</p>
-      <h1 class="intro-title">Sebuah<br>Surat<br>Kecil</h1>
-      <p class="intro-date">29 . 01 . 2026</p>
-      <p class="intro-hint">sentuh untuk membuka</p>
+
+<!-- INTRO OVERLAY -->
+<div class="intro-overlay" id="js-intro">
+  <div class="intro-backdrop" id="js-intro-backdrop"></div>
+  <div class="intro-card" id="js-intro-card">
+    <span class="intro-corner tl"></span>
+    <span class="intro-corner tr"></span>
+    <span class="intro-corner bl"></span>
+    <span class="intro-corner br"></span>
+    <div class="intro-seal" id="js-intro-seal">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.1">
+        <rect x="7.5" y="7.5" width="9" height="9" transform="rotate(45 12 12)" />
+        <circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none" />
+      </svg>
     </div>
+    <p class="intro-label" id="js-intro-label">untuk kamu</p>
+    <h1 class="intro-title" id="js-intro-title">Sebuah<br>Surat<br>Kecil</h1>
+    <p class="intro-date" id="js-intro-date">29 . 01 . 2026</p>
+    <p class="intro-hint" id="js-intro-hint">sentuh untuk membuka</p>
   </div>
+</div>
 
   <!-- MUSIC -->
   <audio id="js-music" loop preload="none">
@@ -353,7 +491,7 @@
     <p class="closing-date" id="js-closing-date">29 Januari 2026 — untuk selamanya</p>
   </section>
 
-    <script src="js-video-observer.js" defer></script>
+  <script src="js-video-observer.js" defer></script>
   <script src="js-intro.js" defer></script>
   <script src="js-hearts.js" defer></script>
   <script src="js-gallery-effects.js" defer></script>
@@ -361,6 +499,7 @@
   <script src="js-animations.js" defer></script>
   <script src="js-lightbox.js" defer></script>
   <script src="js-cinema.js" defer></script>
+  <script type="module" src="motion-enhancements.js"></script>
 </body>
-</html>
 
+</html>
