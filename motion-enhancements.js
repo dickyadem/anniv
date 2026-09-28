@@ -1,4 +1,4 @@
-﻿import { animate, inView, scroll } from "https://cdn.jsdelivr.net/npm/motion@latest/+esm";
+import { animate, inView, scroll } from "https://cdn.jsdelivr.net/npm/motion@latest/+esm";
 
 if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   // Respect reduced-motion users; GSAP still handles the base state.
@@ -30,7 +30,7 @@ if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     );
   });
 
-  inView(".polaroid-card", ({ target }) => {
+  inView(".clay-card", ({ target }) => {
     animate(
       target,
       { opacity: [0, 1], transform: ["rotate(-1deg) scale(0.94)", "rotate(0deg) scale(1)"] },

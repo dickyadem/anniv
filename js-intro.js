@@ -1,4 +1,4 @@
-﻿/* ── INTRO OVERLAY ── */ document.addEventListener('DOMContentLoaded', function() {
+/* ── INTRO OVERLAY ── */ document.addEventListener('DOMContentLoaded', function() {
  const overlay = document.getElementById('js-intro');
   const audio = document.getElementById('js-music');
   const musicBtn = document.getElementById('js-music-btn');
@@ -8,10 +8,7 @@
     
     // Klik pada overlay untuk menutup
     overlay.addEventListener('click', function(e) {
-      // Jika klik di dalam card (selain hint), abaikan agar tidak ketutup
-      if (e.target.closest('.intro-card') && !e.target.closest('.intro-hint')) return;
-      
-      // Tutup dengan animasi
+      // Tutup dengan animasi tirai
       overlay.classList.add('is-closing');
       
       // Putar musik
@@ -21,10 +18,10 @@
         })
         .catch(() => {});
       
-      // Hapus overlay dari DOM setelah transisi selesai
+      // Hapus overlay dari DOM setelah transisi tirai selesai
       setTimeout(function() {
         overlay.style.display = 'none';
-      }, 900);
+      }, 1250);
     });
     
     // Tombol musik (toggle)
