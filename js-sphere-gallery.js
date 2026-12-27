@@ -1,18 +1,18 @@
 /* ── 3D FIBONACCI SPHERE & CONSTELLATION GALLERY ── */
 (function () {
   const images = [
-    "foto/2T1xIQkCohwxUxR1S82bEDHq6MqrY5ADSJ5mkrYS.jpg",
-    "foto/9hcDutPqGNa4rDq9NjQDuVT4A5hkuiricJTKKiDZ.jpg",
-    "foto/Agustus05(1).jpg",
-    "foto/Agustus05(2).jpg",
-    "foto/Agustus05(4).jpg",
-    "foto/Agustus20(1).jpg",
-    "foto/Agustus20(2).jpg",
-    "foto/M4kb9GPRo9TUvbwmQYFB7P7tGUTq8leVCGnT4tfZ.jpg",
-    "foto/Nwn54zcfX3jQN3wNOdumfKrKUrzTSB8nvynhq9Om.jpg",
-    "foto/cxAmbPenkHNL723iTEjxYBHyN4hbxExRtIDl6Cs7.jpg",
-    "foto/eVgD6yqtDAs3YECb0t8BgBGmBwrl0QYEoYVAtXvD.jpg",
-    "foto/ziQRskNnSz0IXHlqQUrR7GTVLfXJ1iy3B9xWYVV9.jpg"
+    "foto/web/2T1xIQkCohwxUxR1S82bEDHq6MqrY5ADSJ5mkrYS.webp",
+    "foto/web/9hcDutPqGNa4rDq9NjQDuVT4A5hkuiricJTKKiDZ.webp",
+    "foto/web/Agustus05(1).webp",
+    "foto/web/Agustus05(2).webp",
+    "foto/web/Agustus05(4).webp",
+    "foto/web/Agustus20(1).webp",
+    "foto/web/Agustus20(2).webp",
+    "foto/web/M4kb9GPRo9TUvbwmQYFB7P7tGUTq8leVCGnT4tfZ.webp",
+    "foto/web/Nwn54zcfX3jQN3wNOdumfKrKUrzTSB8nvynhq9Om.webp",
+    "foto/web/cxAmbPenkHNL723iTEjxYBHyN4hbxExRtIDl6Cs7.webp",
+    "foto/web/eVgD6yqtDAs3YECb0t8BgBGmBwrl0QYEoYVAtXvD.webp",
+    "foto/web/ziQRskNnSz0IXHlqQUrR7GTVLfXJ1iy3B9xWYVV9.webp"
   ];
 
   const textContent = [

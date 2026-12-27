@@ -1,4 +1,4 @@
-*,
+﻿*,
 *::before,
 *::after {
   box-sizing: border-box;
@@ -38,7 +38,7 @@ body {
 .hero-bg {
   position: absolute;
   inset: -12%;
-  background: url("foto/background.png") center/cover no-repeat;
+  background: url("foto/web/background.webp") center/cover no-repeat;
   filter: brightness(0.28) saturate(0.7);
   will-change: transform;
   z-index: 1;
