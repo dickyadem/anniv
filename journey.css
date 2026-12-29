@@ -1,0 +1,225 @@
+/* ============================================================
+   JOURNEY / MOTORAN BERDUA — EKSTRAKSI CSS
+   Sumber: dating_with_lover_motoran_berdua_10_destinasi.html
+   ============================================================ */
+
+
+/* Fallback radar grid gelap halus saat tile sedang memuat / offline */
+#map {
+  background-color: #0f0c16 !important;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(251, 113, 133, 0.08) 0%, transparent 62%),
+    linear-gradient(to right, rgba(251, 113, 133, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(251, 113, 133, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Esri World Dark Gray sudah native dark mode; tingkatkan sedikit kontras agar menyatu dengan tema Midnight Rose */
+.leaflet-tile-pane {
+  filter: brightness(1.12) contrast(1.08);
+}
+
+/* Sembunyikan scrollbar di filter tab horizontal */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+
+/* Glassmorphism overlay bertema midnight rose */
+.map-glass {
+  background: rgba(19, 16, 26, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(251, 113, 133, 0.22);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.58);
+}
+
+/* Pulse glow rose di bawah roda motor */
+@keyframes rider-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.75);
+    opacity: 0.92;
+  }
+  75% {
+    transform: translate(-50%, -50%) scale(1.95);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.95);
+    opacity: 0;
+  }
+}
+
+.rider-marker-wrap {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.rider-pulse-ring {
+  position: absolute;
+  top: 62%;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background: rgba(244, 63, 94, 0.38);
+  border: 1.5px solid rgba(251, 113, 133, 0.9);
+  animation: rider-pulse 1.7s ease-out infinite;
+}
+
+.rider-svg-holder {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.2s ease-out;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 8px rgba(244, 63, 94, 0.35));
+}
+
+/* Partikel hati melayang dari belakang motor */
+@keyframes float-heart {
+  0% {
+    transform: translate(-50%, -50%) scale(0.65) rotate(0deg);
+    opacity: 0.95;
+  }
+  60% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - var(--dy, 42px))) scale(1.25) rotate(var(--rot, 14deg));
+    opacity: 0;
+  }
+}
+
+.heart-particle {
+  position: absolute;
+  z-index: 600;
+  pointer-events: none;
+  color: #fb7185;
+  font-size: 13px;
+  line-height: 1;
+  text-shadow: 0 0 10px rgba(244, 63, 94, 0.8);
+  animation: float-heart var(--dur, 1.4s) ease-out forwards;
+  will-change: transform, opacity;
+}
+
+/* Compact pill markers untuk Start & Date Spot */
+.route-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  font-size: 9.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transform: translate(-50%, -140%);
+  pointer-events: none;
+  letter-spacing: 0.01em;
+}
+
+.route-pill-start {
+  background: rgba(16, 185, 129, 0.92);
+  border-color: rgba(167, 243, 208, 0.7);
+}
+
+.route-pill-finish {
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.96), rgba(225, 29, 72, 0.94));
+  border-color: rgba(254, 205, 211, 0.8);
+}
+
+.route-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 12px rgba(244, 63, 94, 0.75);
+}
+
+/* Bottom playback bar rapi 1 baris di mobile */
+.playback-bar {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 10px;
+  width: calc(100% - 20px);
+  max-width: 470px;
+  z-index: 500;
+}
+
+/* Zoom control berada tepat di atas panel bawah sebelah kanan */
+.zoom-control-dark {
+  position: absolute;
+  right: 10px;
+  bottom: 72px;
+  z-index: 500;
+}
+
+/* Attribution Leaflet compact di theme gelap */
+.leaflet-control-attribution {
+  background: rgba(11, 9, 16, 0.72) !important;
+  color: #9ca3af !important;
+  font-size: 8.5px !important;
+  padding: 1px 6px !important;
+  border-top-left-radius: 8px;
+  margin-bottom: 58px !important;
+  margin-right: 0 !important;
+}
+.leaflet-control-attribution a {
+  color: #fda4af !important;
+}
+
+/* Dark tooltip untuk overview rute */
+.leaflet-tooltip.dark-tooltip {
+  background: rgba(19, 16, 26, 0.94);
+  border: 1px solid rgba(251, 113, 133, 0.35);
+  color: #fff;
+  font-size: 11px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+  padding: 4px 8px;
+}
+.leaflet-tooltip-top.dark-tooltip::before {
+  border-top-color: rgba(19, 16, 26, 0.94);
+}
+/* Layout shell for the embedded journey experience */
+.journey-section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3rem, 8vw, 7rem) 1rem;
+  background: radial-gradient(circle at 50% 15%, rgba(244, 63, 94, 0.12), transparent 46%), #0b0910;
+  color: #f8fafc;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.journey-intro {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto 1.5rem;
+  max-width: 820px;
+  text-align: center;
+}
+.journey-intro h2 {
+  margin: 0;
+  color: #fff;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+}
+.journey-intro p {
+  margin: .5rem 0 0;
+  color: rgba(255,255,255,.7);
+}
+.journey-section main { position: relative; z-index: 1; }

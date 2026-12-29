@@ -15,6 +15,23 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      corePlugins: { preflight: false },
+      theme: { extend: {
+        fontFamily: { display: ['"Space Grotesk"', 'sans-serif'], sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+        colors: { midnight: '#0b0910', surface: '#13101a', roseAccent: '#f43f5e', roseSoft: '#fb7185', amberGold: '#fbbf24' }
+      } }
+    };
+  </script>
+  <link rel="stylesheet" href="journey.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
 </head>
 
 <body>
@@ -228,16 +245,289 @@
     </svg>
   </section>
 
-  <section class="journey-section">
-    <div class="constellation" id="constellation"></div>
-    <div class="journey-content">
-      <h2>Perjalanan Kita</h2>
+  <section class="journey-section" aria-labelledby="journey-heading">
+    <div class="journey-intro">
+      <h2 id="journey-heading">Perjalanan Kita</h2>
       <p>Setiap detik bersama adalah cerita terbaik yang terus kita tulis.</p>
-      <!-- <button type="button" class="surprise-btn" id="js-surprise-btn">
-        <span class="surprise-icon">🎁</span>
-        <span class="surprise-text">Lihat Kejutan Spesial ❤️</span>
-      </button> -->
     </div>
+  <main class="mx-auto w-full max-w-[820px] px-3 py-3.5 sm:px-5 sm:py-6">
+    <!-- Header Compact Branding -->
+    <header class="mb-3.5 flex items-center justify-between border-b border-roseSoft/15 pb-3">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Logo Mark: Glowing Heart + Scooter Badge -->
+        <div
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-roseSoft/40 bg-gradient-to-br from-roseAccent/25 via-surface to-midnight shadow-[0_0_20px_rgba(244,63,94,0.28)] sm:h-11 sm:w-11"
+          aria-hidden="true"
+        >
+          <svg class="h-6 w-6 text-roseSoft" viewBox="0 0 36 36" fill="none">
+            <path
+              d="M18 11.2c-1.1-1.9-3.9-2-5-.2-1 1.6-.4 3.6 1.3 4.9L18 18.8l3.7-2.9c1.7-1.3 2.3-3.3 1.3-4.9-1.1-1.8-3.9-1.7-5 .2z"
+              fill="#fb7185"
+            />
+            <circle cx="10.5" cy="25.5" r="3.4" stroke="#fbbf24" stroke-width="2.1" />
+            <circle cx="25.5" cy="25.5" r="3.4" stroke="#fbbf24" stroke-width="2.1" />
+            <path
+              d="M10.5 25.5h8.2l3.8-6.2h2.2M19 25.5l2.2-3.8"
+              stroke="#ffffff"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display text-lg font-bold leading-none tracking-wide text-white uppercase sm:text-2xl">
+            MOTORAN BERDUA
+          </h1>
+          <p class="mt-1 text-[10px] font-semibold tracking-[0.14em] text-roseSoft uppercase sm:text-[11px]">
+            Jl. Citra Villa Wanasari, Cibitung
+          </p>
+        </div>
+      </div>
+
+      <span class="shrink-0 whitespace-nowrap rounded-full border border-roseSoft/30 bg-roseAccent/10 px-2.5 py-1 text-[10.5px] font-bold text-rose-200 sm:px-3 sm:text-[11px]">
+        10 Destinasi
+      </span>
+    </header>
+
+    <!-- Card Utama Peta -->
+    <section class="overflow-hidden rounded-2xl border border-roseSoft/20 bg-surface shadow-[0_18px_50px_rgba(0,0,0,0.65)]">
+      <!-- Bar Judul + Toggle OSRM Road Snap -->
+      <div class="flex items-center justify-between gap-2 px-3.5 pt-3 pb-2 sm:px-4">
+        <div class="flex min-w-0 items-center gap-2">
+          <span class="text-sm" aria-hidden="true">🛵</span>
+          <span class="truncate font-display text-sm font-bold tracking-wide text-white uppercase sm:text-lg">
+            DATING WITH LOVER
+          </span>
+        </div>
+
+        <button
+          id="btn-snap-road"
+          type="button"
+          aria-pressed="false"
+          title="Ambil geometri jalan asli via OSRM"
+          class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-[10.5px] font-semibold text-slate-300 transition hover:border-roseSoft/40 hover:text-white active:scale-95"
+        >
+          <span id="snap-dot" class="h-1.5 w-1.5 rounded-full bg-slate-500"></span>
+          <span id="snap-label">Snap ke Jalan</span>
+        </button>
+      </div>
+
+      <!-- Route Switcher Strip (Horizontally Scrollable + Auto-scroll aktif) -->
+      <div
+        id="route-switcher-strip"
+        class="no-scrollbar flex items-center gap-2 overflow-x-auto px-3.5 pb-2.5 sm:px-4"
+        role="tablist"
+        aria-label="Pilihan 10 rute motoran"
+      >
+        <button
+          id="btn-all-routes"
+          type="button"
+          class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-roseSoft/20 bg-[#1c1726] px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-roseSoft/40 hover:bg-[#261f33] active:scale-95"
+        >
+          <span aria-hidden="true">💖</span>
+          <span>Jelajah Semua Rute</span>
+        </button>
+
+        <div id="route-tabs-container" class="flex items-center gap-2"></div>
+      </div>
+
+      <!-- Container Peta Interaktif -->
+      <div class="relative h-[410px] w-full overflow-hidden sm:h-[480px]">
+        <div id="map" class="h-full w-full"></div>
+
+        <!-- Layer Partikel Hati Melayang -->
+        <div id="heart-particles-layer" class="pointer-events-none absolute inset-0 z-[510] overflow-hidden"></div>
+
+        <!-- Top-Left Floating Progress Overlay -->
+        <div
+          id="progress-overlay"
+          class="map-glass absolute top-2.5 left-2.5 z-[500] w-[calc(100%-20px)] max-w-[300px] rounded-2xl p-2.5 transition-opacity duration-200 sm:top-3 sm:left-3 sm:max-w-[330px] sm:p-3"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex min-w-0 items-center gap-1.5">
+              <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-roseAccent/20 text-[11px]" aria-hidden="true">
+                🛵
+              </span>
+              <p class="truncate text-[11px] font-bold text-white sm:text-xs">
+                <span class="font-medium text-rose-200/75">Motoran di:</span>
+                <span id="current-waypoint" class="ml-0.5 text-white">Jl. Citra Villa Wanasari</span>
+              </p>
+            </div>
+            <span
+              id="progress-percent"
+              class="shrink-0 rounded-md border border-roseSoft/40 bg-roseAccent/20 px-1.5 py-0.5 text-[10px] font-bold text-rose-200 sm:text-[11px]"
+            >
+              0%
+            </span>
+          </div>
+
+          <p id="current-note" class="mt-0.5 truncate pl-6 text-[10px] italic text-amberGold/90 sm:text-[10.5px]">
+            "Jemput dulu, pastikan helm klik"
+          </p>
+
+          <!-- Interactive Scrub Progress Bar -->
+          <div
+            id="progress-track"
+            role="slider"
+            tabindex="0"
+            aria-label="Progress perjalanan motoran"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            class="mt-2 h-2.5 w-full cursor-pointer overflow-hidden rounded-full bg-white/10"
+            title="Klik atau geser untuk melompat ke titik rute"
+          >
+            <div
+              id="progress-fill"
+              class="h-full w-0 rounded-full bg-gradient-to-r from-roseAccent via-roseSoft to-amberGold shadow-[0_0_10px_rgba(244,63,94,0.65)] transition-[width] duration-75"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Dark Mode Zoom Controls (+ / -) tepat di atas Playback Bar -->
+        <div class="zoom-control-dark map-glass flex flex-col overflow-hidden rounded-xl border border-roseSoft/25">
+          <button
+            id="btn-zoom-in"
+            type="button"
+            aria-label="Perbesar peta"
+            class="flex h-8 w-8 items-center justify-center border-b border-white/10 text-base font-bold text-white transition hover:bg-roseAccent/20 active:bg-roseAccent/35 sm:h-9 sm:w-9"
+          >
+            +
+          </button>
+          <button
+            id="btn-zoom-out"
+            type="button"
+            aria-label="Perkecil peta"
+            class="flex h-8 w-8 items-center justify-center text-base font-bold text-white transition hover:bg-roseAccent/20 active:bg-roseAccent/35 sm:h-9 sm:w-9"
+          >
+            &minus;
+          </button>
+        </div>
+
+        <!-- Bottom Floating Playback Bar (1 Baris Rapi di Mobile) -->
+        <div
+          id="playback-controls"
+          class="playback-bar map-glass flex items-center justify-between gap-1.5 rounded-2xl p-1.5 transition-opacity duration-200 sm:gap-2 sm:p-2"
+        >
+          <div class="flex shrink-0 items-center gap-1.5">
+            <!-- Play / Pause Button -->
+            <button
+              id="btn-play-pause"
+              type="button"
+              aria-label="Mulai atau jeda simulasi"
+              title="Play / Pause"
+              class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amberGold to-roseSoft text-[#160f1d] shadow-[0_4px_14px_rgba(251,113,133,0.4)] transition hover:brightness-110 active:scale-95"
+            >
+              <svg id="icon-play-pause" class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="currentColor"></svg>
+            </button>
+
+            <!-- Reset Button -->
+            <button
+              id="btn-reset"
+              type="button"
+              aria-label="Ulangi dari awal"
+              title="Reset ke 0%"
+              class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-200 transition hover:bg-white/15 active:scale-95"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+            </button>
+
+            <!-- Follow Camera Button -->
+            <button
+              id="btn-follow"
+              type="button"
+              aria-pressed="true"
+              aria-label="Ikuti pergerakan kamera otomatis"
+              title="Follow Camera"
+              class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-roseSoft/50 bg-roseAccent/25 text-rose-200 transition hover:bg-roseAccent/35 active:scale-95"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+                <circle cx="12" cy="12" r="6.5" />
+                <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
+                <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Speed Selector Pills -->
+          <div class="flex shrink-0 items-center rounded-xl border border-white/10 bg-black/50 p-0.5" role="group" aria-label="Kecepatan simulasi">
+            <button type="button" data-speed="1" class="speed-btn rounded-lg bg-roseAccent px-2.5 py-1.5 text-[11px] font-bold text-white transition">
+              1x
+            </button>
+            <button type="button" data-speed="2" class="speed-btn rounded-lg px-2.5 py-1.5 text-[11px] font-semibold text-slate-300 transition hover:text-white">
+              2x
+            </button>
+            <button type="button" data-speed="4" class="speed-btn rounded-lg px-2.5 py-1.5 text-[11px] font-semibold text-slate-300 transition hover:text-white">
+              4x
+            </button>
+          </div>
+
+          <!-- Heart Burst Reaction Button -->
+          <button
+            id="btn-heart-burst"
+            type="button"
+            aria-label="Kirim hujan hati"
+            title="Kirim hati buat pasangan"
+            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-roseSoft/40 bg-roseAccent/20 text-sm text-roseSoft shadow-[0_0_12px_rgba(244,63,94,0.28)] transition hover:bg-roseAccent/35 active:scale-90"
+          >
+            ♥
+          </button>
+        </div>
+      </div>
+
+      <!-- Journey Info Card -->
+      <footer class="border-t border-roseSoft/15 bg-[#100d17] px-3.5 py-3.5 sm:px-5 sm:py-4">
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[11px] text-slate-300 sm:text-xs">
+          <span
+            id="info-status"
+            class="inline-flex items-center rounded-md border border-amberGold/40 bg-amberGold/15 px-2 py-0.5 text-[10px] font-bold tracking-wider text-amberGold uppercase"
+          >
+            SIAP BERANGKAT
+          </span>
+          <span id="info-duration" class="font-medium text-rose-200">~35 Menit</span>
+          <span class="text-slate-600">&bull;</span>
+          <span id="info-distance" class="font-semibold text-slate-200">13.8 KM</span>
+          <span class="text-slate-600">&bull;</span>
+          <span class="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10.5px] font-semibold text-slate-200">
+            Honda PCX
+          </span>
+        </div>
+
+        <h3 id="info-title" class="mt-2 font-display text-lg font-bold tracking-wide text-white uppercase sm:text-2xl">
+          SUMMARECON MALL BEKASI
+        </h3>
+
+        <p id="info-tip" class="mt-1 text-xs leading-relaxed text-slate-400">
+          Spot klasik malam minggu: jalan santai di Downtown Walk sambil makan malam dan ngopi berdua.
+        </p>
+
+        <!-- Mood / Spot Chips -->
+        <div id="info-tags" class="mt-2 flex flex-wrap items-center gap-1.5"></div>
+
+        <!-- Collapsible Interactive Checkpoints List -->
+        <div class="mt-3 border-t border-white/10 pt-2.5">
+          <button
+            id="btn-toggle-checkpoints"
+            type="button"
+            aria-expanded="false"
+            class="flex w-full items-center justify-between text-left text-xs font-semibold text-rose-200 transition hover:text-white"
+          >
+            <span class="inline-flex items-center gap-1.5">
+              <span>📍</span>
+              <span id="checkpoints-heading">Daftar Titik Singgah</span>
+            </span>
+            <span id="checkpoints-chevron" class="text-[10px] transition-transform duration-200">▼</span>
+          </button>
+
+          <div id="checkpoints-panel" class="mt-2 hidden max-h-56 space-y-1.5 overflow-y-auto pr-1"></div>
+        </div>
+      </footer>
+    </section>
+  </main>
   </section>
 
   <!-- 10 CINEMA REEL SHOWCASE (FULLY UPDATED) -->
@@ -426,6 +716,8 @@
     <p class="closing-date" id="js-closing-date">29 Januari 2026 — untuk selamanya</p>
   </section>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script src="journey.js" defer></script>
   <script src="js-video-observer.js" defer></script>
   <script src="js-intro.js" defer></script>
   <script src="js-hearts.js" defer></script>
