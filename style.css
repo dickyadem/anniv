@@ -587,8 +587,13 @@ body {
   justify-content: center;
   gap: 3rem;
   padding: 8rem 2rem;
+  padding-bottom: 150px;
   background: var(--bg);
   text-align: center;
+}
+.closing-section > * {
+  position: relative;
+  top: -24px;
 }
 .closing-line {
   width: 1px;
@@ -951,6 +956,17 @@ body {
   pointer-events: none;
 }
 
+.gallery-container > .floating-text.left-text {
+  position: absolute;
+  top: clamp(1.5rem, 7%, 5rem);
+  left: clamp(1.25rem, 8vw, 8rem);
+  width: min(320px, calc(100% - 2.5rem));
+  margin: 0;
+  transform: translate3d(0, 0, 0);
+  pointer-events: none;
+  will-change: transform;
+}
+
 .floating-text h2 {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(2rem, 4vw, 3rem);
@@ -1030,7 +1046,14 @@ body {
 }
 
 @media (max-width: 768px) {
-  .floating-text {
+  .gallery-container > .floating-text.left-text {
+    top: clamp(1.25rem, 6%, 3rem);
+    left: 6%;
+    width: min(280px, 84%);
+    margin: 0;
+    text-align: left;
+  }
+  .floating-text:not(.left-text) {
     position: absolute;
     top: 80%;
     margin-left: 5%;
@@ -2037,5 +2060,126 @@ body {
     font-size: 0.9rem;
     bottom: 1.2rem;
     right: 1.2rem;
+  }
+}
+
+
+/* Expanding photo cards for Galeri Kenangan */
+.unused-photos-section .options {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  overflow: hidden;
+  height: 420px;
+  max-width: 1050px;
+  margin: 0 auto;
+  gap: 10px;
+}
+.unused-photos-section .option {
+  position: relative;
+  overflow: hidden;
+  min-width: 54px;
+  flex: 1 1 0;
+  border-radius: 30px;
+  background-color: #161416;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.05, 0.61, 0.41, 0.95);
+}
+.unused-photos-section .option.active {
+  flex-grow: 10000;
+  max-width: 600px;
+  border-radius: 40px;
+}
+.unused-photos-section .option.active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, transparent 28%, rgba(5, 5, 8, 0.78) 100%);
+  pointer-events: none;
+}
+.unused-photos-section .label {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 2;
+}
+.unused-photos-section .icon {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  min-width: 40px;
+  max-width: 40px;
+  height: 40px;
+  border-radius: 100%;
+  background-color: #ffffff;
+  color: #0b0910;
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+.unused-photos-section .info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  margin-left: 10px;
+  color: #ffffff;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(16px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.unused-photos-section .option.active .info {
+  opacity: 1;
+  transform: translateX(0);
+}
+.unused-photos-section .info .main {
+  overflow: hidden;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-overflow: ellipsis;
+}
+.unused-photos-section .info .sub {
+  overflow: hidden;
+  font-size: 0.85rem;
+  opacity: 0.85;
+  text-overflow: ellipsis;
+}
+.unused-photos-section .option:focus-visible {
+  outline: 2px solid #fb7185;
+  outline-offset: 3px;
+}
+@media (max-width: 768px) {
+  .unused-photos-section .options {
+    max-width: none;
+    height: min(420px, 62vh);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+  .unused-photos-section .option,
+  .unused-photos-section .option.active {
+    flex: 0 0 54px;
+    min-width: 54px;
+    max-width: none;
+    scroll-snap-align: center;
+  }
+  .unused-photos-section .option.active {
+    flex-basis: min(280px, 78vw);
+    min-width: 280px;
+    max-width: 600px;
+  }
+}
+@media (max-width: 360px) {
+  .unused-photos-section .option.active {
+    flex-basis: 78vw;
+    min-width: 260px;
   }
 }

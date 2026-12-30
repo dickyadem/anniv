@@ -1,5 +1,26 @@
 /* ── 3D CAROUSEL GALLERY & CLICK STICKER ── */
 (function () {
+  // Expanding cards for the Galeri Kenangan section.
+  const options = document.querySelectorAll(".options .option");
+  options.forEach((option) => {
+    const activate = () => {
+      options.forEach((item) => {
+        const active = item === option;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+      option.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    };
+
+    option.addEventListener("mouseenter", activate);
+    option.addEventListener("click", activate);
+    option.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      activate();
+    });
+  });
+
   // 1. STICKER EFFECT
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const stickerIcons = [

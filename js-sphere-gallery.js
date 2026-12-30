@@ -34,7 +34,66 @@
     }
   ];
 
+  function initFloatingTextMotion() {
+    const section = document.querySelector(".gallery-container");
+    const text = section?.querySelector(".floating-text.left-text");
+    if (!section || !text) return;
+
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let frameId = 0;
+
+    const animate = () => {
+      currentX += (targetX - currentX) * 0.12;
+      currentY += (targetY - currentY) * 0.12;
+      text.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+
+      if (Math.abs(targetX - currentX) < 0.15 && Math.abs(targetY - currentY) < 0.15) {
+        currentX = targetX;
+        currentY = targetY;
+        text.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+        frameId = 0;
+        return;
+      }
+
+      frameId = requestAnimationFrame(animate);
+    };
+
+    const requestMotionFrame = () => {
+      if (!frameId) frameId = requestAnimationFrame(animate);
+    };
+
+    section.addEventListener("mousemove", (event) => {
+      const sectionRect = section.getBoundingClientRect();
+      const homeX = text.offsetLeft;
+      const homeY = text.offsetTop;
+      const maxX = Math.max(-homeX, section.clientWidth - homeX - text.offsetWidth);
+      const maxY = Math.max(-homeY, section.clientHeight - homeY - text.offsetHeight);
+      const pointerX = event.clientX - sectionRect.left;
+      const pointerY = event.clientY - sectionRect.top;
+
+      targetX = Math.max(-homeX, Math.min(maxX, pointerX - homeX - text.offsetWidth / 2));
+      targetY = Math.max(-homeY, Math.min(maxY, pointerY - homeY - text.offsetHeight / 2));
+      requestMotionFrame();
+    });
+
+    section.addEventListener("mouseleave", () => {
+      targetX = 0;
+      targetY = 0;
+      requestMotionFrame();
+    });
+
+    window.addEventListener("resize", () => {
+      targetX = 0;
+      targetY = 0;
+      requestMotionFrame();
+    });
+  }
+
   function initSphereGallery() {
+    initFloatingTextMotion();
     const sphere = document.getElementById("sphere");
     if (!sphere) return;
 
