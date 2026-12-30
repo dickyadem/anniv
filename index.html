@@ -649,8 +649,8 @@
 
     <!-- Main Stage -->
     <div class="cinema-main-stage" id="js-cinema-stage">
-      <video class="cinema-main-video" id="js-cinema-video" playsinline loop muted>
-        <source src="video/web/Agustus20 (2).mp4" type="video/mp4" id="js-cinema-source">
+      <video class="cinema-main-video" id="js-cinema-video" playsinline muted preload="metadata">
+        <source data-src="video/web/Agustus20 (2).mp4" type="video/mp4" id="js-cinema-source">
       </video>
       <div class="cinema-stage-content">
         <span class="cinema-video-label" id="js-cinema-video-sub">Langkah kita yang tak pernah henti</span>
@@ -661,37 +661,25 @@
 
     <!-- Pita pemilih video (Konsisten: semua pakai dot atau video wrap) -->
     <div class="cinema-reel-nav">
-      <div class="reel-thumb-card is-active" data-video="video/web/Agustus20 (2).mp4" data-title="Kuat Bersama"
+      <div class="reel-thumb-card is-active" role="button" tabindex="0" aria-pressed="true" data-video="video/web/Agustus20 (2).mp4" data-title="Kuat Bersama"
         data-sub="Langkah kita yang tak pernah henti">
-        <div class="reel-thumb-video-wrap">
-          <video muted loop playsinline preload="none">
-            <source src="video/web/Agustus20 (2).mp4" type="video/mp4">
-          </video>
-        </div>
+        <div class="reel-thumb-poster" aria-hidden="true">&#128156;</div>
         <div class="reel-thumb-info">
           <p class="reel-thumb-title">Kuat Bersama</p>
           <p class="reel-thumb-desc">Video 01</p>
         </div>
       </div>
-      <div class="reel-thumb-card" data-video="video/web/v2Li2ZfOhhwsaJ86Hda2KVpEQgurjEJ2Hy7BkK9R.mp4"
+      <div class="reel-thumb-card" role="button" tabindex="0" aria-pressed="false" data-video="video/web/v2Li2ZfOhhwsaJ86Hda2KVpEQgurjEJ2Hy7BkK9R.mp4"
         data-title="Setiap Detik" data-sub="Menyimpan cerita manis berdua">
-        <div class="reel-thumb-video-wrap">
-          <video muted loop playsinline preload="none">
-            <source src="video/web/v2Li2ZfOhhwsaJ86Hda2KVpEQgurjEJ2Hy7BkK9R.mp4" type="video/mp4">
-          </video>
-        </div>
+        <div class="reel-thumb-poster" aria-hidden="true">&#10024;</div>
         <div class="reel-thumb-info">
           <p class="reel-thumb-title">Setiap Detik</p>
           <p class="reel-thumb-desc">Video 02</p>
         </div>
       </div>
-      <div class="reel-thumb-card" data-video="video/web/Agustus20.mp4" data-title="Jemput Incees"
+      <div class="reel-thumb-card" role="button" tabindex="0" aria-pressed="false" data-video="video/web/Agustus20.mp4" data-title="Jemput Incees"
         data-sub="Kenangan manis di bulan Agustus">
-        <div class="reel-thumb-video-wrap">
-          <video muted loop playsinline preload="none">
-            <source src="video/web/Agustus20.mp4" type="video/mp4">
-          </video>
-        </div>
+        <div class="reel-thumb-poster" aria-hidden="true">&#128757;</div>
         <div class="reel-thumb-info">
           <p class="reel-thumb-title">Jemput Incees</p>
           <p class="reel-thumb-desc">Video 05</p>
@@ -699,39 +687,27 @@
       </div>
 
       <!-- Video 6: Agustus05_Mix -->
-      <div class="reel-thumb-card" data-video="video/web/Agustus05_Mix.mp4" data-title="Hari Spesial ❤️"
+      <div class="reel-thumb-card" role="button" tabindex="0" aria-pressed="false" data-video="video/web/Agustus05_Mix.mp4" data-title="Hari Spesial ❤️"
         data-sub="Campuran momen indah">
-        <div class="reel-thumb-video-wrap">
-          <video muted loop playsinline preload="none">
-            <source src="video/web/Agustus05_Mix.mp4" type="video/mp4">
-          </video>
-        </div>
+        <div class="reel-thumb-poster" aria-hidden="true">&#127881;</div>
         <div class="reel-thumb-info">
           <p class="reel-thumb-title"> Hari Spesial ❤️</p>
           <p class="reel-thumb-desc">Video 06</p>
         </div>
       </div>
-      <!-- Kartu 3 & 4 sekarang menggunakan video wrap dengan CSS yang sudah didefinisikan -->
-      <div class="reel-thumb-card" data-video="video/web/aGD86qu45yazsPghY0Xltpz67pzD80Dkpp9I9rKQ.mp4"
+      <!-- Kartu playlist memakai poster ikon statis -->
+      <div class="reel-thumb-card" role="button" tabindex="0" aria-pressed="false" data-video="video/web/aGD86qu45yazsPghY0Xltpz67pzD80Dkpp9I9rKQ.mp4"
         data-title="Tawa & Cerita" data-sub="Canda tawa hangat tanpa beban">
-        <div class="reel-thumb-video-wrap">
-          <video muted loop playsinline preload="none">
-            <source src="video/web/aGD86qu45yazsPghY0Xltpz67pzD80Dkpp9I9rKQ.mp4" type="video/mp4">
-          </video>
-        </div>
+        <div class="reel-thumb-poster" aria-hidden="true">&#128522;</div>
         <div class="reel-thumb-info">
           <p class="reel-thumb-title">Tawa & Cerita</p>
           <p class="reel-thumb-desc">Video 03</p>
         </div>
       </div>
       <!-- Video 5: september19.mp4 -->
-      <div class="reel-thumb-card" data-video="video/web/september19.mp4" data-title="Kisah September"
+      <div class="reel-thumb-card" role="button" tabindex="0" aria-pressed="false" data-video="video/web/september19.mp4" data-title="Kisah September"
         data-sub="Momen hangat di pertengahan September">
-        <div class="reel-thumb-video-wrap">
-          <video muted loop playsinline preload="none">
-            <source src="video/web/september19.mp4" type="video/mp4">
-          </video>
-        </div>
+        <div class="reel-thumb-poster" aria-hidden="true">&#127769;</div>
         <div class="reel-thumb-info">
           <p class="reel-thumb-title">Kisah September</p>
           <p class="reel-thumb-desc">Video 05</p>
@@ -739,16 +715,48 @@
       </div>
 
       <!-- Video 6: september19(1).mp4 -->
-      <div class="reel-thumb-card" data-video="video/web/september19(1).mp4" data-title="Senyum September ❤️"
+      <div class="reel-thumb-card" role="button" tabindex="0" aria-pressed="false" data-video="video/web/september19(1).mp4" data-title="Senyum September ❤️"
         data-sub="Kenangan manis bersama">
-        <div class="reel-thumb-video-wrap">
-          <video muted loop playsinline preload="none">
-            <source src="video/web/september19(1).mp4" type="video/mp4">
-          </video>
-        </div>
+        <div class="reel-thumb-poster" aria-hidden="true">&#127800;</div>
         <div class="reel-thumb-info">
           <p class="reel-thumb-title">Senyum September ❤️</p>
           <p class="reel-thumb-desc">Video 06</p>
+        </div>
+      </div>
+
+      <div class="reel-thumb-card" role="button" tabindex="0" aria-pressed="false" data-video="video/web/Btly6PPbEQJhN0892xMa7rV0KGkEOQpIq6SuMAyO.mp4" data-title="Perjalanan Baru" data-sub="Momen terbaru kita">
+        <div class="reel-thumb-poster" aria-hidden="true">&#10024;</div>
+        <div class="reel-thumb-info">
+          <p class="reel-thumb-title">Perjalanan Baru</p>
+          <p class="reel-thumb-desc">Video 08</p>
+        </div>
+      </div>
+      <div class="reel-thumb-card" role="button" tabindex="0" aria-pressed="false" data-video="video/web/d1CgKBZmMM6WKu1MqYSUMrcecMlHvGUU6SbQo3tq.mp4" data-title="Cerita Desember" data-sub="Kenangan yang baru tersimpan">
+        <div class="reel-thumb-poster" aria-hidden="true">&#128156;</div>
+        <div class="reel-thumb-info">
+          <p class="reel-thumb-title">Cerita Desember</p>
+          <p class="reel-thumb-desc">Video 09</p>
+        </div>
+      </div>
+      <div class="reel-thumb-card" role="button" tabindex="0" aria-pressed="false" data-video="video/web/Ki demang Des 26 (1).mp4" data-title="Menuju Ki Demang" data-sub="Perjalanan ke Gunung Batu">
+        <div class="reel-thumb-poster" aria-hidden="true">&#128757;</div>
+        <div class="reel-thumb-info">
+          <p class="reel-thumb-title">Menuju Ki Demang</p>
+          <p class="reel-thumb-desc">Video 10</p>
+        </div>
+      </div>
+      <div class="reel-thumb-card" role="button" tabindex="0" aria-pressed="false" data-video="video/web/Ki demang Des 26.mp4" data-title="Ki Demang Gunung Batu" data-sub="Udara sejuk dan waktu berdua">
+        <div class="reel-thumb-poster" aria-hidden="true">&#9968;</div>
+        <div class="reel-thumb-info">
+          <p class="reel-thumb-title">Ki Demang Gunung Batu</p>
+          <p class="reel-thumb-desc">Video 11</p>
+        </div>
+      </div>
+      <div class="reel-thumb-card" role="button" tabindex="0" aria-pressed="false" data-video="video/web/Living World Des.mp4" data-title="Living World" data-sub="Jalan santai di bulan Desember">
+        <div class="reel-thumb-poster" aria-hidden="true">&#127800;</div>
+        <div class="reel-thumb-info">
+          <p class="reel-thumb-title">Living World</p>
+          <p class="reel-thumb-desc">Video 12</p>
         </div>
       </div>
     </div>

@@ -1,57 +1,111 @@
-﻿/* ── CINEMA REEL LOGIC ── */
+/* ?? CINEMA REEL LOGIC ?? */
 (function () {
+  const section = document.querySelector(".cinema-reel-section");
   const video = document.getElementById("js-cinema-video");
   const source = document.getElementById("js-cinema-source");
   const audioBtn = document.getElementById("js-cinema-audio-btn");
   const titleEl = document.getElementById("js-cinema-video-title");
   const subEl = document.getElementById("js-cinema-video-sub");
-  const cards = document.querySelectorAll(".reel-thumb-card");
-  if (!video || !cards.length) return;
+  const cards = [...document.querySelectorAll(".reel-thumb-card")];
+  if (!section || !video || !source || !cards.length) return;
 
-  /* Ganti video saat kartu dipilih */
-  cards.forEach((card) => {
-    card.addEventListener("click", () => {
-      cards.forEach((c) => c.classList.remove("is-active"));
-      card.classList.add("is-active");
-      const videoSrc = card.getAttribute("data-video");
-      const videoTitle = card.getAttribute("data-title");
-      const videoSub = card.getAttribute("data-sub");
+  let activeIndex = Math.max(0, cards.findIndex((card) => card.classList.contains("is-active")));
+  let isInViewport = false;
+  let loadToken = 0;
+  let pendingMediaHandlers = null;
 
-      if (videoTitle) {
-        const parts = videoTitle.split(" ");
-        const firstWord = parts[0] || "";
-        const rest = parts.slice(1).join(" ");
-        titleEl.innerHTML = `<em>${firstWord}</em>${rest ? " " + rest : ""}`;
-      } else {
-        titleEl.textContent = "";
-      }
-      subEl.textContent = videoSub || "";
-      source.src = videoSrc;
-      video.load();
+  function clearPendingMediaHandlers() {
+    if (!pendingMediaHandlers) return;
+    video.removeEventListener("loadeddata", pendingMediaHandlers);
+    video.removeEventListener("error", pendingMediaHandlers);
+    pendingMediaHandlers = null;
+  }
+
+  function syncCard(index) {
+    activeIndex = (index + cards.length) % cards.length;
+    cards.forEach((card, cardIndex) => {
+      const active = cardIndex === activeIndex;
+      card.classList.toggle("is-active", active);
+      card.setAttribute("aria-pressed", String(active));
+    });
+
+    const card = cards[activeIndex];
+    const title = card.dataset.title || "";
+    const [firstWord, ...rest] = title.split(" ");
+    titleEl.innerHTML = title ? `<em>${firstWord}</em>${rest.length ? ` ${rest.join(" ")}` : ""}` : "";
+    subEl.textContent = card.dataset.sub || "";
+  }
+
+  function playSelectedVideo() {
+    if (!isInViewport) return;
+    const card = cards[activeIndex];
+    const nextSrc = card.dataset.video;
+    if (!nextSrc) return;
+
+    if (source.getAttribute("src") === nextSrc && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+      video.style.opacity = "1";
       video.play().catch(() => {});
+      return;
+    }
+
+    const requestToken = ++loadToken;
+    clearPendingMediaHandlers();
+    video.pause();
+    video.style.opacity = "0";
+
+    // Release the previous media resource before assigning the next playlist item.
+    source.removeAttribute("src");
+    video.removeAttribute("src");
+    video.load();
+
+    const showAndPlay = (event) => {
+      clearPendingMediaHandlers();
+      if (requestToken !== loadToken) return;
+      video.style.opacity = "1";
+      if (event.type === "loadeddata" && isInViewport) video.play().catch(() => {});
+    };
+    pendingMediaHandlers = showAndPlay;
+    video.addEventListener("loadeddata", showAndPlay);
+    video.addEventListener("error", showAndPlay);
+    source.setAttribute("src", nextSrc);
+    video.preload = "metadata";
+    video.load();
+  }
+
+  function selectVideo(index) {
+    syncCard(index);
+    playSelectedVideo();
+  }
+
+  cards.forEach((card, index) => {
+    card.addEventListener("click", () => selectVideo(index));
+    card.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      selectVideo(index);
     });
   });
 
-  /* Tombol audio */
+  video.addEventListener("ended", () => selectVideo(activeIndex + 1));
+
   audioBtn.addEventListener("click", () => {
     video.muted = !video.muted;
-    audioBtn.textContent = video.muted ? "🔇" : "🔊";
+    audioBtn.textContent = video.muted ? "\u{1F507}" : "\u{1F50A}";
+    audioBtn.setAttribute("aria-pressed", String(!video.muted));
   });
 
-  /* Autoplay saat section masuk viewport */
-  const cinemaObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-      });
-    },
-    { threshold: 0.3 }
-  );
-  cinemaObserver.observe(document.getElementById("js-cinema-stage"));
+  syncCard(activeIndex);
+  audioBtn.setAttribute("aria-pressed", String(!video.muted));
+
+  const cinemaObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      isInViewport = entry.isIntersecting && entry.intersectionRatio >= 0.35;
+      if (isInViewport) playSelectedVideo();
+      else video.pause();
+    });
+  }, { threshold: 0.35 });
+  cinemaObserver.observe(section);
+})();
 
 // =============================================
 // CAROUSEL SPLIT SECTION - DOTS DINAMIS
@@ -133,5 +187,4 @@
 
   // --- 5. Mulai Autoplay ---
   startAutoPlay();
-})();
 })();
