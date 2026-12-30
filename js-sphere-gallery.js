@@ -38,7 +38,7 @@
     const sphere = document.getElementById("sphere");
     if (!sphere) return;
 
-    const galleryItems = [...images, ...images].slice(0, 22);
+    const galleryItems = [...new Set(images)];
     const radius = window.innerWidth < 768 ? 250 : 440;
 
     // 1. Generate Fibonacci Sphere 3D Layout
