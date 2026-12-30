@@ -777,11 +777,12 @@ class UIController {
     this.activeRoute = ROUTES_DATA[0];
     this.isOverviewMode = false;
     this.followCamera = true;
-    this.snapToRoad = false;
+    this.snapToRoad = true;
     this.checkpointsOpen = false;
     this.lastCheckpointIdx = -1;
 
     this.cacheDom();
+    this.syncSnapRoadButton();
     this.mapController = new MapController('map', 'heart-particles-layer', () => this.disableFollowCamera());
     this.engine = new PlaybackEngine({
       onFrame: (frame, progress, shouldHeart) => this.handleFrame(frame, progress, shouldHeart),
@@ -917,34 +918,47 @@ class UIController {
     });
   }
 
+  syncSnapRoadButton(label = null) {
+    const activeClass =
+      'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-emerald-400/50 bg-emerald-500/15 px-2.5 py-1 text-[10.5px] font-semibold text-emerald-200 transition active:scale-95';
+    const inactiveClass =
+      'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-[10.5px] font-semibold text-slate-300 transition hover:border-roseSoft/40 hover:text-white active:scale-95';
+
+    this.btnSnapRoad.setAttribute('aria-pressed', String(this.snapToRoad));
+    this.btnSnapRoad.className = this.snapToRoad ? activeClass : inactiveClass;
+    this.btnSnapRoad.title = this.snapToRoad ? 'Snap ke jalan aktif via OSRM' : 'Aktifkan geometri jalan via OSRM';
+    this.snapDot.className = this.snapToRoad
+      ? 'h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]'
+      : 'h-1.5 w-1.5 rounded-full bg-slate-500';
+    this.snapLabel.textContent = label || (this.snapToRoad ? 'Snap ke Jalan: Aktif' : 'Snap ke Jalan');
+  }
+
   toggleSnapToRoad() {
     this.snapToRoad = !this.snapToRoad;
-    this.btnSnapRoad.setAttribute('aria-pressed', String(this.snapToRoad));
+    this.syncSnapRoadButton();
 
     if (this.snapToRoad) {
-      this.btnSnapRoad.className =
-        'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-emerald-400/50 bg-emerald-500/15 px-2.5 py-1 text-[10.5px] font-semibold text-emerald-200 transition active:scale-95';
-      this.snapDot.className = 'h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]';
       if (!this.isOverviewMode) this.applyOsrmSnap(this.activeRoute);
-    } else {
-      this.btnSnapRoad.className =
-        'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-[10.5px] font-semibold text-slate-300 transition hover:border-roseSoft/40 hover:text-white active:scale-95';
-      this.snapDot.className = 'h-1.5 w-1.5 rounded-full bg-slate-500';
-      this.snapLabel.textContent = 'Snap ke Jalan';
-      if (!this.isOverviewMode) {
-        const rawCoords = this.activeRoute.waypoints.map((w) => w.coords);
-        this.engine.setRouteGeometry(rawCoords, this.activeRoute.waypoints);
-        this.mapController.updateRouteGeometry(rawCoords);
-        this.engine.emitFrame(false);
-      }
+      return;
+    }
+
+    if (!this.isOverviewMode) {
+      const rawCoords = this.activeRoute.waypoints.map((w) => w.coords);
+      this.engine.setRouteGeometry(rawCoords, this.activeRoute.waypoints);
+      this.mapController.updateRouteGeometry(rawCoords);
+      this.engine.emitFrame(false);
     }
   }
 
   applyOsrmSnap(route) {
-    this.snapLabel.textContent = 'Memuat...';
+    if (!this.snapToRoad || this.isOverviewMode || this.activeRoute.id !== route.id) return;
+
+    this.syncSnapRoadButton('Memuat...');
     this.mapController.fetchOsrmGeometry(route).then((snappedCoords) => {
-      this.snapLabel.textContent = 'Snap ke Jalan';
-      if (!snappedCoords || !this.snapToRoad || this.isOverviewMode || this.activeRoute.id !== route.id) return;
+      if (this.isOverviewMode || this.activeRoute.id !== route.id) return;
+      this.syncSnapRoadButton();
+      if (!snappedCoords || !this.snapToRoad) return;
+
       this.engine.setRouteGeometry(snappedCoords, route.waypoints);
       this.mapController.updateRouteGeometry(snappedCoords);
       this.engine.emitFrame(false);
@@ -957,6 +971,8 @@ class UIController {
 
     this.engine.pause('SIAP BERANGKAT');
     this.isOverviewMode = false;
+    this.snapToRoad = true;
+    this.syncSnapRoadButton();
     this.activeRoute = route;
     this.lastCheckpointIdx = -1;
 
